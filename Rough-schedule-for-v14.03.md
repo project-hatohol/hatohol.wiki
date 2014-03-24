@@ -6,6 +6,7 @@ up to 3/16 (Sun)
 
 3/24 (Mon)
 - Make a Beta RPM.
+  - Beta RPMs is [here](https://github.com/project-hatohol/hatohol-packages/tree/master/RPMS/14.03beta).
 
 3/24 (Mon) - 3/26 (Wed)
 - Use the Beta RPM, pick up bugs, and fix it.

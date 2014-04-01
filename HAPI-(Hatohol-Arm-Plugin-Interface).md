@@ -6,9 +6,10 @@ HAPI (Hatohol Arm Plugin Interface) is a next generation framework for 'Arm', wh
 * Support both pull and push ways.
 * Can be placed both at a local computer (on which Hatohol server is running) and remote one.
 * When it's in a local computer, an efficient data transfer way such as SHM should be used.
+* Authentication mechanism.
 * Can be written by not only C/C++ but also Lightweight Languages (such Python and Ruby).
+
 
 # Design (WIP)
 * A plugin instance works as a different process from a Hatohol server.
 * The interface is based on a socket.
-* 

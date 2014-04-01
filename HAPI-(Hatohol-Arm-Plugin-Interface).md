@@ -15,4 +15,4 @@ HAPI (Hatohol Arm Plugin Interface) is a next generation framework for 'Arm', wh
 * The interface is based on a socket.
 * Hatohol server use 2 ports.
   1. non-encrypted data stream mainly for plugins on a local machine.
-  2. TLS-based encrypted data stream for plugins on remote computers.
+  2. TLS/SSL-based encrypted data stream for plugins on remote computers.

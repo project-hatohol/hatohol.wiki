@@ -13,4 +13,4 @@ HAPI (Hatohol Arm Plugin Interface) is a next generation framework for 'Arm', wh
 # Design (WIP)
 * A plugin instance works as a different process from a Hatohol server.
 * The interface is based on a socket.
-* Use AMQP to realize messaging and authentification].
+* Use AMQP to realize messaging and authentification.

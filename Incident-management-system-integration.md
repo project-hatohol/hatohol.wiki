@@ -66,7 +66,7 @@ Connection settings for a Redmine server.
 
 Format:
 
-    issueTracker: TYPE, Nickname, Base URL, Project Name, Issue Tracker ID, User name, Password
+    issueTracker: TYPE, Nickname, Base URL, Project Name, Tracker ID, User name, Password
 
 Example:
 
@@ -96,3 +96,21 @@ Format:
 Example:
 
     issueSenderAction: 1, -1, -1, 3
+
+Descriptions about each fields:
+
+* Issue Tracker ID: A numeric value to specify an issueTracker.
+    * The ID value will begin from 1 and be incremented sequentially.
+* Monitoring Server ID: A numeric value to specify an monitoring server.
+    * The ID value will begin from 1 and be incremented sequentially.
+    * "-1" for all servers.
+* Hostgroup ID: A numeric value to specify an hostgroup.
+    * The ID value is assigned by each monitoring servers. Therefor you should find it on each system's UI.
+    * "-1" for all hostgroups.
+* Trigger Severity: A numeric value
+    * 0: UNKNOWN
+    * 1: INFO
+    * 2: WARNING
+    * 3: ERROR     ("Average" in ZABBIX)
+    * 4: CRITICAL  ("High" in Zabbix)
+    * 5: EMERGENCY ("Disaster" in Zabbix)

@@ -64,15 +64,15 @@ At least you have to edit following two config lines to enable this feature:
 
 Connection settings for a Redmine server.
 
-Format:
+##### Format
 
     issueTracker: TYPE, Nickname, Base URL, Project Name, Tracker ID, User name, Password
 
-Example:
+##### Example
 
     issueTracker: 0, Redmine, http://redmine.localdomain, incidents, , admin, admin
 
-Descriptions about each fields:
+##### Descriptions about each fields
 
 * TYPE: Only the following numeric value is currently acceptable
     * 0: Redmine
@@ -89,15 +89,15 @@ Descriptions about each fields:
 
 Conditions to post issues.
 
-Format: 
+##### Format
 
     issueSenderAction: Issue Tracker ID, Monitoring Server ID, Hostgroup ID, Trigger Severity
 
-Example:
+##### Example
 
     issueSenderAction: 1, -1, -1, 3
 
-Descriptions about each fields:
+##### Descriptions about each fields:
 
 * Issue Tracker ID: A numeric value to specify an issueTracker.
     * The ID value will begin from 1 and be incremented sequentially.
@@ -115,6 +115,6 @@ Descriptions about each fields:
     * 4: CRITICAL  ("High" in Zabbix)
     * 5: EMERGENCY ("Disaster" in Zabbix)
 
-Note:
+##### Note
 
-* On Hatohol 14.06, issues will be posted only when the trigger status is "PROBLEM". It will become customizable by Hatohol 14.09.
+On Hatohol 14.06, issues will be posted only when the trigger status is "PROBLEM". It will become customizable by Hatohol 14.09.

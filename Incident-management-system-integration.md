@@ -58,7 +58,7 @@ Then run the hatohol-config-db-creator as usual:
 
     # hatohol-config-db-creator ./hatohol-config.dat
 
-At least you have to edit following two config lines for setting this feature:
+At least you have to edit following two config lines to enable this feature:
 
 #### issueTracker
 

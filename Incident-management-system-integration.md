@@ -107,7 +107,7 @@ Descriptions about each fields:
 * Hostgroup ID: A numeric value to specify an hostgroup.
     * The ID value is assigned by each monitoring servers. Therefor you should find it on each system's UI.
     * "-1" for all hostgroups.
-* Trigger Severity: A numeric value
+* Trigger Severity: A numeric value.
     * 0: UNKNOWN
     * 1: INFO
     * 2: WARNING

@@ -22,4 +22,18 @@ Implement basic features: Done (issue #194)
 
 ## Hatohol 14.09
 
+Implement most planning features:
+
+* Enable to configure options from Hatohol client.
+* Synchronize various statuses of posted tickets with the incident management system.
+* Enable to change statuses of posted issues from Hatohol.
+* Enable to create tickets from Hatohol manually (for unfocued events).
+* Show issue information on the triggers page.
+* Add priority mechanism for IssueSender action.
+* Resolve obstructions against supporting redundant configuration. For example issue information is currently stored to the local cache DB, it shall be an obstruction for such usage.
+
+## Hatohol 14.12 or later
+
+* Plugin mechanism
+
 # Usage (Hatohol 14.06)

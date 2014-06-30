@@ -6,7 +6,7 @@ About incident management tools, we are planning following features:
 
 * Posts tickets to them automatically when focused events are occured.
 * Consolidates monitoring information and the ticket information.
-* Update the issue status automatically when it's needed.
+* Update the ticket status automatically when it's needed.
 
 # Requirements
 

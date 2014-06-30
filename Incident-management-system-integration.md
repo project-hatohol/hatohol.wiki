@@ -117,5 +117,4 @@ Descriptions about each fields:
 
 Note:
 
-On Hatohol 14.06, issues will be posted only when the trigger status is "PROBLEM".
-It will become customizable by Hatohol 14.09.
+* On Hatohol 14.06, issues will be posted only when the trigger status is "PROBLEM". It will become customizable by Hatohol 14.09.

@@ -39,7 +39,7 @@ Implement most planning features:
 ### Until 2014-08-08
 * Add basic mechanism to synchronize tickets information.
 
-### Until 2014-09-31
+### Until 2014-08-31
 * Synchronize various statuses of posted tickets with the incident
   management system.
 

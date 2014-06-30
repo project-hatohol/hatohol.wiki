@@ -66,11 +66,24 @@ Connection settings for a Redmine server.
 
 Format:
 
-    issueTracker: TYPE (0: Redmine), Nickname, Base URL, Project Name, Issue Tracker ID (numeric, cab be empty), User name, Password
+    issueTracker: TYPE, Nickname, Base URL, Project Name, Issue Tracker ID, User name, Password
 
 Example:
 
     issueTracker: 0, Redmine, http://redmine.localdomain, incidents, , admin, admin
+
+Descriptions about each fields:
+
+* TYPE: Only the following numeric value is currently acceptable
+    * 0: Redmine
+* Nickname: Any string
+* Base URL: The URL of the top of the Redmine server.
+* Project Name: Identifire of the project on the Redmine server
+    * You entered it on creating the project.
+* Issue Tracker ID: An issue tracker ID in the project on the Redmine server (optional)
+    * The default tracker will be used when the ID is empty.
+* User name: A user name to post issues.
+* Password: The password of the user.
 
 #### issueSenderAction
 

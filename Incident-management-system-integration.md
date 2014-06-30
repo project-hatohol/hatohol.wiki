@@ -8,10 +8,10 @@ About incident management tools, we are planning following features:
 * Consolidates monitoring information and the ticket information.
 * Update the ticket status automatically when it's needed.
 
-# Requirements
-
-
 # Schedule
 
+## Hatohol 14.06
+
+## Hatohol 14.09
 
 # Usage (Hatohol 14.06)

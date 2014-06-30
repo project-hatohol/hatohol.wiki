@@ -87,7 +87,7 @@ Connection settings for a Redmine server.
 
 #### issueSenderAction
 
-Conditions to post issues.
+Conditions of the trigger of posting issues.
 
 ##### Format
 

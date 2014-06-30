@@ -24,7 +24,7 @@ Implement basic features: Done (issue #194)
 
 Implement most planning features:
 
-* Enable to configure options from Hatohol client.
+* Enable to configure options from Hatohol client (mid-july).
 * Synchronize various statuses of posted tickets with the incident management system.
 * Enable to change statuses of posted issues from Hatohol.
 * Enable to create tickets from Hatohol manually (for unfocued events).

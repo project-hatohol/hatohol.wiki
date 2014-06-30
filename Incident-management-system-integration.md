@@ -14,7 +14,7 @@ At the first step Hatohol supports [Redmine](http://www.redmine.org/) as the inc
 
 ## Hatohol 14.06
 
-Implement basic features (done: issue #194).
+Implement basic features: Done (issue #194)
 
 * Post tickets automatically when focused events are occured.
 * Show links of posted tickets on the events page.

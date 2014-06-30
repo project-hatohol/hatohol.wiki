@@ -37,4 +37,49 @@ Implement most planning features:
 
 * Introduce plugin mechanism to support various incident management tools.
 
-# Usage (Hatohol 14.06)
+# Usage
+
+## For Hatohol 14.06
+
+### Setup a Redmine server
+* Enable REST API.
+    * "Administration" -> "Settings" -> "Authentication" -> "Enable REST web service"
+* Prepare a user to post tickets.
+* Create a project on it (or use an existing project).
+
+### Setup the Hatohol server
+
+Copy hatohol-condig.dat.example and edit it.
+
+      $ cp path/to/hatohol-condig.dat.example hatohol-condig.dat
+      $ vi hatohol-config.dat
+
+Then run the hatohol-config-db-creator as usual:
+
+    # hatohol-config-db-creator ./hatohol-config.dat
+
+At least you have to edit following two config lines for setting this feature:
+
+#### issueTracker
+
+Connection settings for a Redmine server.
+
+Format:
+
+    issueTracker: TYPE (0: Redmine), Nickname, Base URL, Project Name, Issue Tracker ID (numeric, cab be empty), User name, Password
+
+Example:
+
+    issueTracker: 0, Redmine, http://redmine.localdomain, incidents, , admin, admin
+
+#### issueSenderAction
+
+Conditions to post issues.
+
+Format: 
+
+    issueSenderAction: Issue Tracker ID, Monitoring Server ID, Hostgroup ID, Trigger Severity
+
+Example:
+
+    issueSenderAction: 1, -1, -1, 3

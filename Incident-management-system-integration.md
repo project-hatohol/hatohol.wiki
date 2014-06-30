@@ -30,7 +30,7 @@ Implement most planning features:
 * Enable to create tickets from Hatohol manually (for unfocued events).
 * Show issue information on the triggers page.
 * Add priority mechanism for IssueSender action.
-* Resolve obstructions against supporting redundant configuration. For example issue information is currently stored to the local cache DB, it shall be an obstruction for such usage.
+* Resolve obstructions against supporting HA configuration. For example issue information is currently stored to the local cache DB, it shall be an obstruction for such usage.
 
 ## Hatohol 14.12 or later
 

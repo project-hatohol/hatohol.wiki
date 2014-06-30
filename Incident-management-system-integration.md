@@ -1,5 +1,12 @@
 # Overview
 
+Now Hatohol aims to become the hub among various system management softwares, not only system monitoring tools but also job management tools, incident management tools, log management tools and so on.
+
+About incident management tools, we are planning following features:
+
+* Posts issues to them automatically when focused events are occured.
+* Consolidates monitoring information and issue information.
+* Update the issue status automatically when it's needed.
 
 # Requirements
 

@@ -47,13 +47,14 @@ Implement most planning features:
 * Enable to change statuses of posted issues from Hatohol.
 * Auto close mechanism
 
-### Until 2014-09-12
+### Until 2014-09-19
 * Resolve obstructions against supporting HA configuration.
   For example ticket information is currently stored to the local cache DB,
   it shall be an obstruction for such usage.
 
 ### Until 2014-09-19
-* Bug fix
+* Ready for release
+    * Bug fix, documents, etc...
 
 ## Hatohol 14.12 or later
 

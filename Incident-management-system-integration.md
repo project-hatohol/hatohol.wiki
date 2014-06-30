@@ -16,6 +16,7 @@ At the first step Hatohol supports [Redmine](http://www.redmine.org/) as the inc
 
 Implement basic features: Done (issue #194)
 
+* Support Redmine.
 * Post tickets automatically when focused events are occured.
 * Show links of posted tickets on the events page.
 * Provide a simple setting method (as a part of hatohol-config-db-creator).

@@ -118,3 +118,10 @@ Conditions of the trigger of posting issues.
 ##### Note
 
 On Hatohol 14.06, issues will be posted only when the trigger status is "PROBLEM". It will become customizable by Hatohol 14.09.
+
+### Run Hatohol
+
+* Run Hatohol server & client as usual.
+* Open the events page.
+* See "Issue" column.
+    * When an issue is successfully posted, a link is shown on the cell.

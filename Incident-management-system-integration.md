@@ -52,7 +52,7 @@ Implement most planning features:
   For example ticket information is currently stored to the local cache DB,
   it shall be an obstruction for such usage.
 
-### Until 2014-09-19
+### Until 2014-09-25
 * Ready for release
     * Bug fix, documents, etc...
 

@@ -35,6 +35,6 @@ Implement most planning features:
 
 ## Hatohol 14.12 or later
 
-* Plugin mechanism
+* Introduce plugin mechanism to support various incident management tools.
 
 # Usage (Hatohol 14.06)

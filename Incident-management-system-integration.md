@@ -114,3 +114,8 @@ Descriptions about each fields:
     * 3: ERROR     ("Average" in ZABBIX)
     * 4: CRITICAL  ("High" in Zabbix)
     * 5: EMERGENCY ("Disaster" in Zabbix)
+
+Note:
+
+On Hatohol 14.06, issues will be posted only when the trigger status is "PROBLEM".
+It will become customizable by Hatohol 14.09.

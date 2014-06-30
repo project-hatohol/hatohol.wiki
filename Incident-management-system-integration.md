@@ -8,7 +8,7 @@ About incident management tools, we are planning following features:
 * Consolidate monitoring information and the ticket information.
 * Update the ticket status automatically when it's needed.
 
-At the first step Hatohol supports [Redmine](http://www.redmine.org/) as the incident management system.
+At the first step Hatohol supports [Redmine](http://www.redmine.org/) as the incident management system to integrate.
 
 # Schedule
 

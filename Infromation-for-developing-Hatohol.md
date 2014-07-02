@@ -12,7 +12,7 @@ Following Linux distributions are currently used.
 - STL (list, vector, map, set, ...)
 
 # Hatohol components
-## MLPL
+## [MLPL](MLPL "MLPL")
 Provides fundamental helper functions such as
 Time, Concurrency (Semaphore, MutexLock...), Logging, String, etc.
 

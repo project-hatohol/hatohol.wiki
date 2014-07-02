@@ -6,15 +6,23 @@ A library of commonly used functions.
 # Classes
 * AtomicValue: Atomic operation
     * get(), set(), add(), sub(), etc.
-    * internally uses gcc's builtin functions such as __sync_fetch_and_add().
+    * internally uses gcc's builtin functions such as __sync_add_and_fetch().
     * We can use instances as if they are native type by operator's overload.
 
         AtomicValue&lt;int> a, b;      
         a = 1;<br>
         b = a;
 
+    * GCC generates the following machine code (gcc 4.8.2 x86_64 w/o optimization). The difference is little. I.e. the implementation is efficient.
+
+         * with __sync_add_and_fetch():<br>
+         lock xadd %eax,-0x4(%rbp)
+        
+         * normal add operation:<br>
+         add    %edx,%eax
+
 * EventSemaphore
-    * A semaphore using EventFd (A feature of Linux)
+    * A semaphore using EventFd, which is one the features of Linux.
     * We can wait for a semaphore with GLibEvent Loop based on poll().
 
 * Logger

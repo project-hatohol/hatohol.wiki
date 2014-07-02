@@ -18,7 +18,7 @@ A library of commonly used functions.
          * with __sync_add_and_fetch():<br>
          lock xadd %eax,-0x4(%rbp)
         
-         * normal add operation:<br>
+         * normal add operation like a + b;<br>
          add    %edx,%eax
 
 * EventSemaphore

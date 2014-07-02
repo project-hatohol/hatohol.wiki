@@ -1,4 +1,4 @@
-# OSs to build hatohol
+# Linux distros to build hatohol
 Following Linux distributions are currently used. 
 - Ubuntu 12.04 LTS (64bit)
 - Ubuntu 14.04 LTS (64bit)
@@ -18,10 +18,15 @@ Time, Concurrency (Semaphore, MutexLock...), Logging, String, etc.
 
 ## Hatohol Server
 A daemon process that is in charge of the following functions.
-- Gets data from monitoring servers such as Zabbix Server and Nagios.
-This function  
-- Stores obtained monitoring data to DB (SQLiet3).
-- 
+* Gets data from monitoring servers such as Zabbix Server and Nagios.
+    * This function will be taken over by arm plugin.
+* Stores obtained monitoring data to DB (SQLiet3).
+    * We call the stored data cache because the original data is in Zabbix Server or Nagios (NDOUtils) DB and we can get it again.
+    * The reason why we use SQLite3 is fast when it is used from the local host and a single process.
+    * However, it's hard to use SQLite3 from multiple processes on several computers. We will divide hatohol server into some servers to increase availability and scalability. So we may make a decision to do away with SQLite3. 
+* Provides REST API including two kinds of functions.
+    1. Service of (unified) monitoring data.
+    2. Configuring Hatohol's setting such as target servers, accounts, actions and so on.
 
 ## Hatohol Frontend
 

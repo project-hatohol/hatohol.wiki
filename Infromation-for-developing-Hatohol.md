@@ -19,7 +19,7 @@ Time, Concurrency (Semaphore, MutexLock...), Logging, String, etc.
 ## Hatohol Server
 A daemon process that is in charge of the following functions.
 * Gets data from monitoring servers such as Zabbix Server and Nagios.
-    * This function will be taken over by arm plugin.
+    * This function will be taken over by arm plugin (described below).
 * Stores obtained monitoring data to DB (SQLiet3).
     * We call the stored data cache because the original data is in Zabbix Server or Nagios (NDOUtils) DB and we can get it again.
     * The reason why we use SQLite3 is fast when it is used from the local host and a single process.
@@ -28,7 +28,9 @@ A daemon process that is in charge of the following functions.
     1. Service of (unified) monitoring data.
     2. Configuring Hatohol's setting such as target servers, accounts, actions and so on.
 
-## Hatohol Frontend
+## Hatohol Client
+* Sends static files such as html and JavaScript files. 
 
 ## Arm Plugin
-A process for getting data from monitoring servers
+* A process for getting data from monitoring servers.
+    * Currently experimental plugin for Zabbix is included in 14.06

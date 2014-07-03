@@ -41,7 +41,7 @@ A daemon process that is in charge of the following functions.
 * [cutter](https://github.com/clear-code/cutter): A test framework for C and C++.
 
 ## Hatohol client
-* [mocha](http://visionmedia.github.io/mocha/): Unit test framework
+* [mocha](http://visionmedia.github.io/mocha/): A test framework for JavaScript
 * [expect.js](https://github.com/LearnBoost/expect.js/): Assertion library
 * [Sinon.JS](http://sinonjs.org/): Mock library
 * [PhantomJS](http://phantomjs.org/): A headless WebKit scriptable with a JavaScript API

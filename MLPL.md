@@ -1,7 +1,8 @@
-A library of commonly used functions.
-
-# One of the reasons we created this library
-* Some functions available on Linux are typically C-style such as sem_wait(), sprintf() etc. By Wrapping them with C++'s features we can make code simple. For example, explicit initialization or free can be automated by a constructor and a destructor.
+A library of commonly used functions.<br>
+One of the reasons why we created this library is to make code simple by wrapping
+C-style APIs such as sem_wait(), sprintf() etc. 
+For example, explicit initialization or free can be automated by a constructor and a destructor.
+Or proper operator overload improves readability. 
 
 # Classes
 * AtomicValue: Atomic operation
@@ -26,7 +27,7 @@ A library of commonly used functions.
     * We can wait for a semaphore with GLibEvent Loop based on poll().
 
 * Logger
-    * MLPL_X() (X: DBG, INFO, WARN, ERR, CRIT, BUG) writes a message both to stderr and syslog.
+    * printf like API: MLPL_X() (X: DBG, INFO, WARN, ERR, CRIT, BUG) that writes a message both to stderr and syslog.
 
         MLPL_INFO ("My name: %s, Age: %d\n", name, age);
 
@@ -48,7 +49,20 @@ A library of commonly used functions.
         Reaper<MutexLock> unlocker(&lock, MutexLock::unlock);
 
         char *buf = malloc(100);<br>
-        Reaper<char *> reaper(buf, free); 
+        Reaper<char *> reaper(buf, free);
+
+* SimpleSemaphore
+    * A wrapper class of POSIX semaphore.
+
+* SmartBuffer
+    * Utility to handle a buffer.
+    * extends the size automatically.
+    * provide stream-like APIs such as add8(), add16, etc.
+    * helper functions to cast a pointer.
+
+* SmartQueue
+    * MT-safe Queue: push() and pop()
+    * pop() is blocked when there's no elements.
 
 * SmartTime: holds time (sec and nanosec)
     * Constructor(INIT_CURR_TIME)
@@ -57,5 +71,9 @@ A library of commonly used functions.
     * Add/Sub: +=, -=
 
 * StringUtils
+    * Helper functions related to string.
     * sprintf()
-    * 
+    * split()
+    * casecmp()
+    * isNumber()
+    * eraseChars()

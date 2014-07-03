@@ -37,10 +37,11 @@ A daemon process that is in charge of the following functions.
     * Currently experimental plugin for Zabbix (hatohol-arm-plugin-zabbix) is included in 14.06
 
 # Unit test
-## Hatohol server and ArmPlugin
+## MLPL, Hatohol server, and ArmPlugin
 * [cutter](https://github.com/clear-code/cutter)
 
 ## Hatohol client
-* [mocha: Unit test framework](http://visionmedia.github.io/mocha/) 
-* [expect.js: Assertion library](https://github.com/LearnBoost/expect.js/)
-* [Simon.JS: Mock library](http://sinonjs.org/)
+* [mocha](http://visionmedia.github.io/mocha/): Unit test framework
+* [expect.js](https://github.com/LearnBoost/expect.js/): Assertion library
+* [Simon.JS](http://sinonjs.org/): Mock library
+* [PhantomJS](http://phantomjs.org/): A headless WebKit scriptable with a JavaScript API

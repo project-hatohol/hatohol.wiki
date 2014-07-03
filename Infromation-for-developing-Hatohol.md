@@ -7,6 +7,7 @@ Following Linux distributions are currently used.
 # Depending Library
 - GLib (EventLoop, helper functions)
 - libsoup (To offer REST API and access to HTTP server)
+- json-glib
 - SQLite3
 - MySQL
 - STL (list, vector, map, set, ...)
@@ -28,9 +29,18 @@ A daemon process that is in charge of the following functions.
     1. Service of (unified) monitoring data.
     2. Configuring Hatohol's setting such as target servers, accounts, actions and so on.
 
-## Hatohol Client
+## Hatohol Client (Hatohol frontend)
 * Sends static files such as html and JavaScript files. 
 
 ## Arm Plugin
 * A process for getting data from monitoring servers.
-    * Currently experimental plugin for Zabbix is included in 14.06
+    * Currently experimental plugin for Zabbix (hatohol-arm-plugin-zabbix) is included in 14.06
+
+# Unit test
+## Hatohol server and ArmPlugin
+* [cutter](https://github.com/clear-code/cutter)
+
+## Hatohol client
+* [mocha: Unit test framework](http://visionmedia.github.io/mocha/) 
+* [expect.js: Assertion library](https://github.com/LearnBoost/expect.js/)
+* [Simon.JS: Mock library](http://sinonjs.org/)

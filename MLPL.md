@@ -1,4 +1,5 @@
-A library of commonly used functions.<br>
+A library of commonly used functions.
+
 One of the reasons why we created this library is to make code simple by wrapping
 C-style APIs such as sem_wait(), sprintf() etc. 
 For example, explicit initialization or free can be automated by a constructor and a destructor.

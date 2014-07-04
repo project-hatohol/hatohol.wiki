@@ -3,7 +3,7 @@
 
 # Classes
 ## FaceRest
-An interface to get unified data and configure Hatohol itself.
+A REST interface to get unified data and configure Hatohol itself.
 
 ## ArmZabbixAPI, ArmNagiosNDOUtils
 A component to get monitoring data from monitoring servers such as Zabbix server. 
@@ -29,5 +29,13 @@ A component to get monitoring data from monitoring servers such as Zabbix server
     * ItemString
     * ItemDouble
     * ItemUint64
-* ItemData
+* A ItemData instance has the following information
+    * ItemID (can be SYSTEM_ITEM_ID_ANONYMOUS)
+    * Data type
+    * Null flag
+    * Value
+    * Used count (derived from UsedCountable class)
+* Cannot modify the value once it is added to ItemGroup because it has ItemData as const. After that ItemData can be used multiple contexts on different threads.
+* An instance is typically wrapped by ItemDataPtr, a smart pointer for ItemData, increments the used count.
+ 
  

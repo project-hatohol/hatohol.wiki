@@ -46,3 +46,10 @@ Test is performed on PhantomJS (a headless browser) without GUI environment.
 * [expect.js](https://github.com/LearnBoost/expect.js/): Assertion library
 * [Sinon.JS](http://sinonjs.org/): Mock library
 * [PhantomJS](http://phantomjs.org/): A headless WebKit scriptable with a JavaScript API
+
+## TravisCI
+When patches are pushed to GitHub, the above tests are automatically executed on TravisCI.
+The status and the results can be seen with a web browser like
+[this](https://travis-ci.org/project-hatohol/hatohol/jobs/29110174).
+
+For more detail. see [.travis.yaml](https://github.com/project-hatohol/hatohol/blob/master/.travis.yml) on the top directory.

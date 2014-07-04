@@ -42,7 +42,7 @@ Or proper operator overload improves readability.
     * readLock(), writeLock(), and unlock()
 
 * Reaper
-    * An auto pointer helper.
+    * A smart pointer helper.
     * deletes an object or a buffer at the end of the block.
     * works even when an exception is thrown. 
 

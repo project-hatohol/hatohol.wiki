@@ -17,7 +17,7 @@ Following Linux distributions are currently used.
 Provides fundamental helper functions such as
 Time, Concurrency (Semaphore, MutexLock...), Logging, String, etc.
 
-## Hatohol Server
+## [Hatohol Server](Hatoho server technical information)
 A daemon process that is in charge of the following functions.
 * Gets data from monitoring servers such as Zabbix Server and Nagios.
     * This function will be taken over by arm plugin (described below).

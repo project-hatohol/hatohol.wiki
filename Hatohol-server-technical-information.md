@@ -36,6 +36,4 @@ A component to get monitoring data from monitoring servers such as Zabbix server
     * Value
     * Used count (derived from UsedCountable class)
 * Cannot modify the value once it is added to ItemGroup because it has ItemData as const. After that ItemData can be used multiple contexts on different threads.
-* An instance is typically wrapped by ItemDataPtr, a smart pointer for ItemData, increments the used count.
- 
- 
+* An instance is typically wrapped by ItemDataPtr that is a smart pointer for ItemData and increments (decrements) the used count at the constructor (destructor).

@@ -1,4 +1,4 @@
-# Block diagram
+# Software stack of components related to data transfer directly
 ![](https://raw.githubusercontent.com/project-hatohol/hatohol/master/doc/pics/hatohol-server-structure.png)
 
 # Classes

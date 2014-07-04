@@ -38,7 +38,7 @@ A daemon process that is in charge of the following functions.
 
 # Unit test
 ## MLPL, Hatohol server, and ArmPlugin
-* [cutter](https://github.com/clear-code/cutter): A test framework for C and C++.
+* [Cutter](https://github.com/clear-code/cutter): A test framework for C and C++.
 
 ## Hatohol client
 Test is performed on PhantomJS (a headless browser) without GUI environment.  

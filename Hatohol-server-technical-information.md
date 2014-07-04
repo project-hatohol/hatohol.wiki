@@ -37,3 +37,20 @@ A component to get monitoring data from monitoring servers such as Zabbix server
     * Used count (derived from UsedCountable class)
 * Cannot modify the value once it is added to ItemGroup because it has ItemData as const. After that ItemData can be used multiple contexts on different threads.
 * An instance is typically wrapped by ItemDataPtr that is a smart pointer for ItemData and increments (decrements) the used count at the constructor (destructor).
+
+## ActionManager
+* Before newly obtained event data is passed to DBClientHatohol, it is compared with registered action condition.
+* If the event meets any of the conditions, all of the corresponding actions are executed.
+* There are two kinds of actions.
+    * Command
+        * Simply executes a specified command or script.
+        * The maximum number of command actions that can run concurrently: 10
+    * Resident         
+        * Launched as a deamon process with a user specified shared library that contains the actual processing. 
+        * After that the same kind of matched event is notified to the daemon (resident) via PIPE.             
+        * Easily can use the previous action information or statistical information.
+        * Lighter than the command type action that is launched on every matched event.
+* Automatically logged at some check points and the result is stored in DB via DBClientAction.
+    * start, success, fail, queued.
+    * failure reason
+* Currently (14.06), there is no interface to see action logs. (Users can see them with MySQL command line tools) 

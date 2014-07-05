@@ -1,1 +1,1 @@
-Welcome to the hatohol wiki!
+[For developers](Infromation for developing Hatohol)

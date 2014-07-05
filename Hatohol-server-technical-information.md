@@ -45,6 +45,8 @@ A component to get monitoring data from monitoring servers such as Zabbix server
     * Command
         * Simply executes a specified command or script.
         * The maximum number of command actions that can run concurrently: 10
+            * If the number of actions exceeds the above limit, they are queued.
+            * Queued action is executed soon after one of the running actions finishes.
     * Resident         
         * Launched as a deamon process with a user specified shared library that contains the actual processing. 
         * After that the same kind of matched event is notified to the daemon (resident) via PIPE.             

@@ -75,3 +75,8 @@ A component to get monitoring data from monitoring servers such as Zabbix server
             * Send KILL
         * Receive or error callback of NamedPipe (Resident type)
         * Deletion of related objects to avoid race.
+
+## IssueSenderManager
+* Registers an issue to indent management system.
+* Uses Action mechanism to check the condition. 
+* See [here](Incident management system integration) for more information

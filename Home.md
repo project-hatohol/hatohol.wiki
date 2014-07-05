@@ -1,1 +1,1 @@
-[For developers](Infromation for developing Hatohol)
+[Infromation for developing Hatohol](Infromation for developing Hatohol)

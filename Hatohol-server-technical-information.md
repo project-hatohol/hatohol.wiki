@@ -39,20 +39,34 @@ A component to get monitoring data from monitoring servers such as Zabbix server
 * An instance is typically wrapped by ItemDataPtr that is a smart pointer for ItemData and increments (decrements) the used count at the constructor (destructor).
 
 ## ActionManager
-* Before newly obtained event data is passed to DBClientHatohol, it is compared with registered action condition.
+* Before newly obtained event data is passed to DBClientHatohol, it is compared with registered conditions for action.
 * If the event meets any of the conditions, all of the corresponding actions are executed.
+* The execution process is asynchronous, so the caller thread may do the next task (typically saving the event to the DB) before the action finishes.
 * There are two kinds of actions.
     * Command
         * Simply executes a specified command or script.
         * The maximum number of command actions that can run concurrently: 10
-            * If the number of actions exceeds the above limit, they are queued.
-            * Queued action is executed soon after one of the running actions finishes.
+            * If the number of actions exceeds the above limit, a new action are queued.
+            * The queued action is executed soon after one of the running actions finishes.
     * Resident         
         * Launched as a deamon process with a user specified shared library that contains the actual processing. 
         * After that the same kind of matched event is notified to the daemon (resident) via PIPE.             
         * Easily can use the previous action information or statistical information.
         * Lighter than the command type action that is launched on every matched event.
-* Automatically logged at some check points and the result is stored in DB via DBClientAction.
+* Automatically logged status of an action at several points and it is stored in DB via DBClientAction.
     * start, success, fail, queued.
     * failure reason
-* Currently (14.06), there is no interface to see action logs. (Users can see them with MySQL command line tools) 
+* Currently (14.06), there is no interface to see action logs. (Users can see them with MySQL command line tools)
+* Methods of this class are called from various threads
+    * ArmZabbixAPI, ArmNagiosNDOUtils, and HatoholArmPluginGate
+        * execute an action if an event meets any conditions.
+    * ChildProcessManager
+        * Callback of the exit of actions.
+        * In the callback, following things are performed.
+            * Log the finish
+            * execute a queued actions if it is
+    * GLib's event loop
+        * Timeout callback
+            * Send KILL
+        * Receive or error callback of NamedPipe (Resident type)
+        * Deletion of related objects to avoid race.

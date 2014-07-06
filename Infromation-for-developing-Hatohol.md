@@ -27,7 +27,7 @@ A daemon process that is in charge of the following functions.
     * However, it's hard to use SQLite3 from multiple processes on several computers. We will divide hatohol server into some servers to increase availability and scalability. So we may make a decision to do away with SQLite3. 
 * Provides REST API including two kinds of functions.
     1. Service of (unified) monitoring data.
-    2. Configuring Hatohol's setting such as target servers, accounts, actions and so on.
+    2. Configuring Hatohol itself such as target servers, accounts, actions and so on.
 
 ## [Hatohol client (forntend)](Hatohol frontend (web) technical information)
 

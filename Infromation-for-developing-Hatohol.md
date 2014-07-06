@@ -47,7 +47,7 @@ Test is performed on PhantomJS (a headless browser) without GUI environment.
 * [PhantomJS](http://phantomjs.org/): A headless WebKit scriptable with a JavaScript API
 
 ## TravisCI
-When patches are pushed to GitHub, the above tests are automatically executed on TravisCI.
+When local changes are pushed to GitHub, the above tests are automatically executed on TravisCI.
 The status and the results can be seen with a web browser like
 [this](https://travis-ci.org/project-hatohol/hatohol/jobs/29110174).
 

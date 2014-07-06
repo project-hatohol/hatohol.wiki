@@ -35,6 +35,9 @@ A daemon process that is in charge of the following functions.
 * A process for getting data from monitoring servers.
     * Currently experimental plugin for Zabbix (hatohol-arm-plugin-zabbix) is included in 14.06
 
+# Coding convention
+See [CodingConvention.txt](https://github.com/project-hatohol/hatohol/blob/master/CodingConvention.md) at the top directory.
+
 # Unit test
 ## MLPL, Hatohol server, and ArmPlugin
 * [Cutter](https://github.com/clear-code/cutter): A test framework for C and C++.

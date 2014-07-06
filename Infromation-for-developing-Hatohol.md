@@ -29,7 +29,7 @@ A daemon process that is in charge of the following functions.
     1. Service of (unified) monitoring data.
     2. Configuring Hatohol itself such as target servers, accounts, actions and so on.
 
-## [Hatohol client (forntend)](Hatohol frontend (web) technical information)
+## [Hatohol client (frontend)](Hatohol frontend (web) technical information)
 
 ## Arm Plugin
 * A process for getting data from monitoring servers.

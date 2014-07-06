@@ -1,8 +1,8 @@
 # Linux distros to build hatohol
-Following Linux distributions are currently used. 
+Following Linux distributions are frequently. 
 - Ubuntu 12.04 LTS (64bit)
-- Ubuntu 14.04 LTS (64bit)
-- CentOS 6.5 (x86_64)
+- Ubuntu 14.04 LTS (64bit) [Officially supported]
+- CentOS 6.5 (x86_64) [Officially supported]
 
 # Depending Library
 - GLib (EventLoop, helper functions)

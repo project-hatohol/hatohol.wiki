@@ -60,4 +60,7 @@ When local changes are pushed to GitHub, the above tests are automatically execu
 The status and the results can be seen with a web browser like
 [this](https://travis-ci.org/project-hatohol/hatohol/jobs/29110174).
 
+When the test fails, TravisCI sends an email according to the setting.
+(currently hatohol-commit@lists.sourceforge.net)
+
 For more details. see [.travis.yaml](https://github.com/project-hatohol/hatohol/blob/master/.travis.yml) on the top directory.

@@ -7,7 +7,7 @@ Following Linux distributions are currently used.
 # Depending Library
 - GLib (EventLoop, helper functions)
 - libsoup (To offer REST API and access to HTTP server)
-- json-glib
+- json-glib (To parse and create JSON string with GLib's fashion)
 - SQLite3
 - MySQL
 - STL (list, vector, map, set, ...)

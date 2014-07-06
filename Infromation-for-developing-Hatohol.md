@@ -43,11 +43,15 @@ See [CodingConvention.txt](https://github.com/project-hatohol/hatohol/blob/maste
 * [Cutter](https://github.com/clear-code/cutter): A test framework for C and C++.
 
 ## Hatohol client
-Test is performed on PhantomJS (a headless browser) without GUI environment.  
+Test is performed on PhantomJS (a headless browser) without GUI environment.
 * [mocha](http://visionmedia.github.io/mocha/): A test framework for JavaScript
 * [expect.js](https://github.com/LearnBoost/expect.js/): Assertion library
 * [Sinon.JS](http://sinonjs.org/): Mock library
 * [PhantomJS](http://phantomjs.org/): A headless WebKit scriptable with a JavaScript API
+
+We can also do the test with normal browsers such as Firefox and Google Chrome.
+
+For more information, see [client/HowToTest.md](https://github.com/project-hatohol/hatohol/blob/master/client/HowToTest.md).
 
 ## TravisCI
 When local changes are pushed to GitHub, the above tests are automatically executed on TravisCI.

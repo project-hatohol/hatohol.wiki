@@ -36,11 +36,13 @@ A daemon process that is in charge of the following functions.
     * Currently experimental plugin for Zabbix (hatohol-arm-plugin-zabbix) is included in 14.06
 
 # Coding convention
-See [CodingConvention.txt](https://github.com/project-hatohol/hatohol/blob/master/CodingConvention.md) at the top directory.
+See [CodingConvention.txt](https://github.com/project-hatohol/hatohol/blob/master/CodingConvention.md) on the top directory.
 
 # Unit test
 ## MLPL, Hatohol server, and ArmPlugin
 * [Cutter](https://github.com/clear-code/cutter): A test framework for C and C++.
+
+For more information, see [server/test/README](https://github.com/project-hatohol/hatohol/blob/master/server/test/README).
 
 ## Hatohol client
 Test is performed on PhantomJS (a headless browser) without GUI environment.

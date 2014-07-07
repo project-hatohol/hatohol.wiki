@@ -16,6 +16,7 @@ javascript file such as (dashboard_ajax.html and dashboard_view.js).
         * store the obtained session ID to SessionManager.
     * A caller can specify the custom parser and the error callback handler.
 * shows a message box on connection errors and HTTP errors (such as 404)
+* uses jQuery's ajax() function to send requests.
 
 ## HatoholReplyParser
 * parses the common header of response.

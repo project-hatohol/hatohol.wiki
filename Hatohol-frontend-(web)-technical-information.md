@@ -25,6 +25,20 @@ javascript file such as (dashboard_ajax.html and dashboard_view.js).
 * can be used as the base object for the custom parser. 
 
 ## HatoholMonitoringView
+* provides common functions to show filters and handle the events.
+
+## HatoholNavi
+* shows menus depending on the user.
+    * For example, actions are not shown for the user who is not allowed to operate it. 
+
+## HatoholUserConfig
+* reads/writes data for each user such as
+    * the number of displayed items per page.
+* Data itself is managed by Django (actually stored in MySQL DB)
+* Any type (string, integer, ...) of data can be handle seamlessly 
+
+## HatoholItemRemover
+* A helper to remove items such as (monitoring servers, actions, users). 
 
 # Multiple languages support
 * uses the Django's framework.

@@ -10,9 +10,11 @@ HAPI (Hatohol Arm Plugin Interface) is a next generation framework for 'Arm', wh
 * Can be written by not only C/C++ but also Lightweight Languages (such Python and Ruby).
 
 # Design
-* A plugin instance works as a different process from a Hatohol server.
+* A plugin instance works as a different process from a Hatohol server like the following picture.
+![](https://raw.githubusercontent.com/project-hatohol/hatohol/master/doc/pics/hapi-example.png)
 * Use AMQP to realize messaging and authentification/encryption.
     * Hatohol uses one of the implementation: [Apache QPid](http://qpid.apache.org/).
+* Queue in an AMQP broker is prepared per instance (monitoring server) per one direction.
 
 # Status (14.06)
 * An experimental plugin for ZABBIX is included.

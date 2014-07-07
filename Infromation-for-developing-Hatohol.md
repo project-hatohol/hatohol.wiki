@@ -4,7 +4,7 @@ Following Linux distributions are frequently.
 - Ubuntu 14.04 LTS (64bit) [Officially supported]
 - CentOS 6.5 (x86_64) [Officially supported]
 
-# Depending Libraries
+# Dependent Libraries
 - GLib (EventLoop, helper functions)
 - libsoup (To offer REST API and access to HTTP server)
 - json-glib (To parse and create JSON string with GLib's fashion)

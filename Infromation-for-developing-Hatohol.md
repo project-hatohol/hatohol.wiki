@@ -65,7 +65,7 @@ When the test fails, TravisCI sends an email according to the setting.
 
 For more details. see [.travis.yaml](https://github.com/project-hatohol/hatohol/blob/master/.travis.yml) on the top directory.
 
-# A trial environment
+# Trial environment
 Trial environment including Zabbix servers, Nagios, and monitoring targets
 is prepared as a VM image.
 

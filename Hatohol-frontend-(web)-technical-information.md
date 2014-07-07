@@ -1,6 +1,9 @@
 # Overall picture
 ![](https://raw.githubusercontent.com/project-hatohol/hatohol/master/doc/pics/hatohol-client-structure.png)
 
+Each screen (such as Dashbord, events, servers, ...) mainly consists of one HTML file and one
+javascript file such as (dashboard_ajax.html and dashboard_view.js). 
+
 # Dialogs
 ![](https://raw.githubusercontent.com/project-hatohol/hatohol/master/doc/pics/hatohol-client-dialogs.png)
 
@@ -22,3 +25,13 @@
 * can be used as the base object for the custom parser. 
 
 ## HatoholMonitoringView
+
+# Multiple languages support
+* uses the Django's framework.
+* Developers have to
+    * wrap a message around gettext() in the JS/HTML file.
+    * prepare for .po files (under conf/locale/ja/LC_MESSAGES).
+* Currently English and Japanese are supported.
+    * The displayed language is automatically selected.
+    * Users can specify the language by inserting 'en' etc. in the path such as
+        * http://localhost:8000/en/ajax_events

@@ -29,7 +29,7 @@ javascript file such as (dashboard_ajax.html and dashboard_view.js).
 
 ## HatoholNavi
 * shows menus depending on the user.
-    * For example, actions are not shown for the user who is not allowed to operate it. 
+    * For example, 'Action' menu is not shown for users who are not allowed to operate it. 
 
 ## HatoholUserConfig
 * reads/writes data for each user such as

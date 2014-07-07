@@ -34,6 +34,7 @@ A daemon process that is in charge of the following functions.
 ## Arm Plugin
 * A process for getting data from monitoring servers.
     * Currently experimental plugin for Zabbix (hatohol-arm-plugin-zabbix) is included in 14.06
+* Arm Plugin communicates with Hatohol server via [HAPI (Hatohol Arm Plugin Interface)](HAPI) 
 
 # Coding convention
 See [CodingConvention.txt](https://github.com/project-hatohol/hatohol/blob/master/CodingConvention.md) on the top directory.

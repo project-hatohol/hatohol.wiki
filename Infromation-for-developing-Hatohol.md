@@ -64,3 +64,7 @@ When the test fails, TravisCI sends an email according to the setting.
 (currently sourceforge.net's hatohol-commit)
 
 For more details. see [.travis.yaml](https://github.com/project-hatohol/hatohol/blob/master/.travis.yml) on the top directory.
+
+# Zabbix servers, Nagios, and monitoring targets for a test or a trial.
+VM image is prepared for the above purpose.
+See [here](https://drive.google.com/file/d/0Bwxg1mm3GuhnbzRLSEtxTFM3WkU/edit?usp=sharing).

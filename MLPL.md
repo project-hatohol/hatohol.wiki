@@ -1,9 +1,9 @@
-A library of commonly used functions.
+A library used by Hatohol. However, they provides general functions.　So it is separated from Hatohol itself. 
 
 One of the reasons why we created this library is to make code simple by wrapping
 C-style APIs such as sem_wait(), sprintf() etc. 
 For example, explicit initialization or free can be automated by a constructor and a destructor.
-Or proper operator overload improves readability. 
+In addition, proper operator overloads improve readability. 
 
 # Classes
 * AtomicValue: Atomic operation

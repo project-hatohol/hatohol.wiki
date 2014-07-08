@@ -71,3 +71,6 @@ Trial environment including Zabbix servers, Nagios, and monitoring targets
 is prepared as a VM image.
 
 The setup instruction is [here](https://drive.google.com/file/d/0Bwxg1mm3GuhnbzRLSEtxTFM3WkU/edit?usp=sharing).
+
+# Commit mail
+Everybody can receive commit mails by registered at https://lists.sourceforge.net/lists/listinfo/hatohol-commit.

@@ -45,7 +45,7 @@ A component to get monitoring data from monitoring servers such as Zabbix server
 * An instance is typically wrapped by ItemDataPtr that is a smart pointer for ItemData and increments (decrements) the used count at the constructor (destructor).
 
 ## ActionManager
-* Before newly obtained event data is passed to DBClientHatohol, it is compared with registered conditions for action.
+* Before newly obtained event data is passed to DBClientHatohol, it is compared with registered action conditions.
 * If the event meets any of the conditions, all of the corresponding actions are executed.
 * The execution process is asynchronous, so the caller thread may do the next task (typically saving the event to the DB) before the action finishes.
 * There are two kinds of actions.

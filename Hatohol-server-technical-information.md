@@ -80,3 +80,7 @@ A component to get monitoring data from monitoring servers such as Zabbix server
 * Registers an issue to indent management system.
 * Uses Action mechanism to check the condition. 
 * See [here](Incident management system integration) for more information
+
+## CacheServiceDBClient
+* A kind of connection pool for DB servers.
+* A thread uses a same connection while it's alive.

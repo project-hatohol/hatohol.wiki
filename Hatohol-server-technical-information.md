@@ -9,6 +9,7 @@ A REST interface to get unified data and configure Hatohol itself.
 * Authentication and Generation of session IDs.
 * Session IDs are on memory. So when hatohol server is restarted, all the session IDs are lost.
     * MEMO: We may use Memcached or a similar program to keep the session ID and share them by multiple programs in the future. 
+* An expiration time of the session ID is 10 min from the last access with the ID.
 
 ## ArmZabbixAPI, ArmNagiosNDOUtils
 A component to get monitoring data from monitoring servers such as Zabbix server. 

@@ -63,7 +63,7 @@ A component to get monitoring data from monitoring servers such as Zabbix server
         * After that the same kind of matched event is notified to the daemon (resident) via PIPE.             
         * Easily can use the previous action information or statistical information.
         * Lighter than the command type action that is launched on every matched event.
-* Automatically logged status of an action at several points and it is stored in DB via DBClientAction.
+* Automatically logs status of an action at several points and it is stored in DB via DBClientAction.
     * start, success, fail, queued.
     * failure reason
 * Currently (14.06), there is no interface to see action logs. (Users can see them with MySQL command line tools)

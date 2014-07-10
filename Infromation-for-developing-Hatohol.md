@@ -13,10 +13,6 @@ Following Linux distributions are frequently.
 - STL (list, vector, map, set, ...)
 
 # Hatohol components
-## [MLPL](MLPL "MLPL")
-Provides fundamental helper functions such as
-Time, Concurrency (Semaphore, MutexLock...), Logging, String, etc.
-
 ## [Hatohol Server](Hatohol server technical information)
 A daemon process that is in charge of the following functions.
 * Gets data from monitoring servers such as Zabbix Server and Nagios.
@@ -35,6 +31,10 @@ A daemon process that is in charge of the following functions.
 * A process for getting data from monitoring servers.
     * Currently experimental plugin for Zabbix (hatohol-arm-plugin-zabbix) is included in 14.06
 * Arm Plugin communicates with Hatohol server via [HAPI (Hatohol Arm Plugin Interface)](HAPI) 
+
+## [MLPL](MLPL "MLPL")
+Provides fundamental helper functions such as
+Time, Concurrency (Semaphore, MutexLock...), Logging, String, etc.
 
 # Coding convention
 See [CodingConvention.txt](https://github.com/project-hatohol/hatohol/blob/master/CodingConvention.md) on the top directory.

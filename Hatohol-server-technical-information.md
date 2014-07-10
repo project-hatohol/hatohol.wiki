@@ -77,8 +77,8 @@ A component to get monitoring data from monitoring servers such as Zabbix server
         * Receive or error callback of NamedPipe (Resident type)
         * Deletion of related objects to avoid race.
 
-## IssueSenderManager
-* Registers an issue to indent management system.
+## IssueSenderManager and IssueSender
+* Registers an issue to indent management system via IssueSender.
 * Uses Action mechanism to check the condition. 
 * See [here](Incident management system integration) for more information
 

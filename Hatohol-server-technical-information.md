@@ -24,6 +24,10 @@ A component to get monitoring data from monitoring servers such as Zabbix server
     * manages one or more tables on DB.
     * Convert data format: list<struct xxx> or vector<struct xxx> <==> ItemTable.
 
+## CacheServiceDBClient
+* A kind of connection pool for DB servers.
+* A thread uses a same connection while it's alive.
+
 ## ItemTable and ItemGroup
 ![](https://raw.githubusercontent.com/project-hatohol/hatohol/master/doc/pics/item-table.png)
 
@@ -82,6 +86,3 @@ A component to get monitoring data from monitoring servers such as Zabbix server
 * Uses Action mechanism to check the condition. 
 * See [here](Incident management system integration) for more information
 
-## CacheServiceDBClient
-* A kind of connection pool for DB servers.
-* A thread uses a same connection while it's alive.

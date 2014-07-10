@@ -9,3 +9,4 @@
         * Item ID
     * Binning in Hatohol server is needed. 
 * Read Logs with a specified time range.
+* Physical host machine and Hypervisor that run the target (virtual) machine.

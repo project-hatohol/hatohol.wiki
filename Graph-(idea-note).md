@@ -1,6 +1,7 @@
 # Graph
 * Holizontal: Time range (Variable)
 * Vertical: Value (CPU load, memory usage, etc)
+* UI to change time range (+/- icon?)
 * Should we create a drawing framework with low-layer components such as canvas tag.
     * I want to do so to understand the technologies well and have a room for flexibility.
 

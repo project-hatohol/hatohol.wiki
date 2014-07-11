@@ -1,5 +1,8 @@
+# Graph
 * Holizontal: Time range (Variable)
 * Vertical: Value (CPU load, memory usage, etc)
+* Should we create a drawing framework with low-layer components such as canvas tag.
+    * I want to do so to understand the technologies well and have a room for flexibility.
 
 # Required functions for drawing graph
 * Read values with a specified time rage.
@@ -10,3 +13,4 @@
     * Binning in Hatohol server is needed. 
 * Read Logs with a specified time range.
 * Physical host machine and Hypervisor that run the target (virtual) machine.
+

@@ -74,3 +74,6 @@ The setup instruction is [here](https://drive.google.com/file/d/0Bwxg1mm3GuhnbzR
 
 # Commit mail
 Everybody can receive commit mails by registered at https://lists.sourceforge.net/lists/listinfo/hatohol-commit.
+
+# How to run Hatohol server w/o installing
+See the Example section of [server/QUICK-REF.md](https://github.com/project-hatohol/hatohol/blob/master/server/QUICK-REF.md)

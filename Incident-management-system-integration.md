@@ -25,34 +25,32 @@ Implement basic features: Done (issue #194)
 
 Implement most planning features:
 
-### Until 2014-07-15
+### Until 2014-07-25
 * Enable to configure options from Hatohol client
     * Replace jQuery's dialog with Bootstrap's one?
 * Enable to create tickets for unfocused events from Hatohol manually 
 
-### Until 2014-07-31
+### Until 2014-08-08
 * Show tickets information on the triggers page.
     * Also enabled to show events concerned with the trigger
 * Add priority mechanism for IssueSender action.
 * Brash up UI and sender mechanism.
 
-### Until 2014-08-08
-* Add basic mechanism to synchronize tickets information.
-
 ### Until 2014-08-31
+* Add basic mechanism to synchronize tickets information.
 * Synchronize various statuses of posted tickets with the incident
   management system.
 
-### Until 2014-09-05
+### Until 2014-09-10
 * Enable to change statuses of posted issues from Hatohol.
 * Auto close mechanism
 
-### Until 2014-09-19
+### Until 2014-09-22
 * Resolve obstructions against supporting HA configuration.
   For example ticket information is currently stored to the local cache DB,
   it shall be an obstruction for such usage.
 
-### Until 2014-09-25
+### Until 2014-09-30
 * Ready for release
     * Bug fix, documents, etc...
 

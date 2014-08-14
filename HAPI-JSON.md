@@ -1,5 +1,3 @@
-# HAPI JSON
-
 In [HAPI](HAPI), Hatohol communicates to plugins via AMQP broker. HAPI and plugins exchange messages via AMQP broker. HAPI supports the following two type messages:
 
   - Hatohol original binary message. ("HAPI Hatohol")

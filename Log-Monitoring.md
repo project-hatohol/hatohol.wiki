@@ -1,5 +1,3 @@
-# Log Monitoring
-
 This document describes how to construct log monitoring system with Hatohol.
 
 ## Motivation

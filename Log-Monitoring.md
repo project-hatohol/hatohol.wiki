@@ -45,15 +45,17 @@ You can select log monitoring system architecture from some architecture pattern
 Here is the simplest log monitoring architecture with Hatohol:
 
 ```text
-+-------------+ Monitoring
-|Fluentd      | target
-|with plugins | node
-+-------------+
-collects, selects and pushes logs
-|
-| secure connection
-|
-\/
++-------------+ +-------------+ +-------------+ Monitoring
+|Fluentd      | |Fluentd      | |Fluentd      | target
+|with plugins | |with plugins | |with plugins | nodes
++-------------+ +-------------+ +-------------+
+collects,       collects,       collects,
+selects and     selects and     selects and
+pushes logs     pushes logs     pushes logs
+|                     |               |
+| secure connection   |               |
+|                     |               |
+\/                    \/              \/
 +--------+
 |RabbitMQ|
 +--------+
@@ -83,7 +85,7 @@ forwards logs   forwards logs   forwards logs
 |                     |               |
 \/                    \/              \/
 +--------------------+
-|Fluentd             |
+|Fluentd             | AMQP producer node
 |with Hatohol plugin |
 +--------------------+
 receives all selected logs and pushes them
@@ -129,7 +131,7 @@ forwards logs   forwards logs
 |                     |
 \/                    \/
 +--------------------+
-|Fluentd             |
+|Fluentd             | AMQP producer node
 |with Hatohol plugin |
 +--------------------+
 receives all selected logs and pushes them
@@ -153,8 +155,68 @@ pull logs
 
 ## How to set up
 
+This section describes about the following architectures:
+
+  - Monitoring target nodes only architecture
+  - Monitoring target nodes + AMQP producer node architecture
+  - Monitoring target nodes + log select nodes + AMQP producer node architecture
+
+They are architectures described in the previous section.
+
+In this section, we assume that all nodes use CentOS 6.
+
+### Monitoring target nodes only architecture
+
+In monitoring target nodes only architecture, you need to set up the
+following node types:
+
+  - AMQP broker
+  - Hatohol HAPI JSON
+  - Monitoring target nodes
+
+The following subsections describe about how to set up each node
+type.
+
+#### AMQP broker
+
 TODO
 
-## How to configure
+You need to install RabbitMQ...
+
+    % sudo -u rabbitmq -H /usr/sbin/rabbitmqctl add_user hatohol hatohol-password
+    % sudo -u rabbitmq -H /usr/sbin/rabbitmqctl add_user fluentd fluentd-password
+    % sudo -u rabbitmq -H /usr/sbin/rabbitmqctl add_vhost hatohol
+    % sudo -u rabbitmq -H /usr/sbin/rabbitmqctl set_permissions -p hatohol hatohol '^gate\..*' '' '.*'
+    % sudo -u rabbitmq -H /usr/sbin/rabbitmqctl set_permissions -p hatohol fluentd '^gate\..*' '.*' ''
+
+Configure for SSL...
+
+- URI for Hatohol HAPI JSON: amqps://hatohol:hatohol-password@xxx.xxx.xxx.xxx/hatohol
+- URI for Fluentd: amqps://fluentd:fluentd-password@xxx.xxx.xxx.xxx/hatohol
+
+#### Monitoring target nodes
 
 TODO
+
+You need to set up Fluentd on all monitoring target nodes.
+
+Fluentd recommends to install ntpd to use valid timestamp.
+
+See also:
+[Before Installing Fluentd | Fluentd](http://docs.fluentd.org/articles/before-install)
+
+Install and run ntpd:
+
+    % sudo yum install -y ntp
+    % sudo chkconfig ntpd on
+    % sudo service ntpd start
+
+Install and run Fluentd:
+
+    % curl -L http://toolbelt.treasuredata.com/sh/install-redhat.sh | sh
+    % sudo chkconfig td-agent on
+    % sudo service td-agent start
+
+Note: td-agent is a Fluentd distribution provided by Treasure Data,
+Inc.. Td-agent provides init script. So it is suitable for server use.
+

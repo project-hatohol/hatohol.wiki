@@ -304,3 +304,24 @@ Install and run Fluentd:
 Note: td-agent is a Fluentd distribution provided by Treasure Data,
 Inc.. Td-agent provides init script. So it is suitable for server use.
 
+Configuration:
+
+    <source>
+      type forward
+    </source>
+
+    <match hatohol.**>
+      type hatohol
+
+      buffer_path /var/spool/fluentd/buffer
+      flush_interval 1
+
+      url "amqps://fluentd-user:fluentd-password@rabbitmq-node/hatohol"
+
+      tls_cert "/etc/hatohol-hapi-json/client/cert.pem"
+      tls_key "/etc/hatohol-hapi-json/client/key.pem"
+      tls_ca_certificates ["/etc/hatohol-hapi-json/CA/cacert.pem"]
+
+      queue_name "gate.1"
+    </match>
+

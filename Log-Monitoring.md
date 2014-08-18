@@ -179,9 +179,32 @@ type.
 
 #### AMQP broker
 
-TODO
+You need to install RabbitMQ as a AMQP broker. You can install
+RabbitMQ by [EPEL](https://fedoraproject.org/wiki/EPEL).
 
-You need to install RabbitMQ...
+First, enable EPEL:
+
+    % sudo rpm -Uvh http://ftp.jaist.ac.jp/pub/Linux/Fedora/epel/6/i386/epel-release-6-8.noarch.rpm
+
+Install RabbitMQ:
+
+    % sudo yum install -y rabbitmq-server
+    % sudo chkconfig rabbitmq-server on
+    % sudo service rabbitmq-server start
+
+Set up authentication information for security. You need to add the
+following two users:
+
+  * `hatohol`
+    * Purpose: To connect to RabbitMQ from Hatohol HAPI JSON.
+    * Password: `hatohol-password`
+    * URI: `amqps://hatohol:hatohol-password@rabbitmq-node/hatohol`
+  * `fluentd`:
+    * Purpose: To connect to RabbitMQ from Fluentd.
+    * Password: `fluentd-password`
+    * URI: `amqps://fluentd:fluentd-password@rabbitmq-node/hatohol`
+
+Here are command lines to set up the above authentication information:
 
     % sudo -u rabbitmq -H /usr/sbin/rabbitmqctl add_user hatohol hatohol-password
     % sudo -u rabbitmq -H /usr/sbin/rabbitmqctl add_user fluentd fluentd-password
@@ -189,14 +212,75 @@ You need to install RabbitMQ...
     % sudo -u rabbitmq -H /usr/sbin/rabbitmqctl set_permissions -p hatohol hatohol '^gate\..*' '' '.*'
     % sudo -u rabbitmq -H /usr/sbin/rabbitmqctl set_permissions -p hatohol fluentd '^gate\..*' '.*' ''
 
-Configure for SSL...
+Set up SSL for security. Hatohol provides a convenience script to set
+up SSL available RabbitMQ. You can get SSL related files by just
+running the following commands
+
+    % sudo mkdir -p /etc/hatohol-hapi-json
+    % cd /etc/hatohol-hapi-json
+    % sudo /usr/share/hatohol/ssl/create-certificate.sh
+
+Here are important files created by the convenience script:
+
+  * `CA/cacert.pem`: CA certificate. All nodes, RabbitMQ, Hatohol HAPI
+    JSON and Fluentd, should have it. It is a public file.
+  * `server/key.pem`: Server key. Only RabbitMQ should have it. It is
+    a secret file. You should set `600` permission.
+  * `server/cert.pem`: Server certificate. Only RabbitMQ should have it.
+    It is a public file.
+  * `client/key.pem`: Client key. Hatohol HAPI JSON and Fluentd should
+    have it. It is a secret file. You should set `600` permission.
+  * `client/cert.pem`: Client certificate. Hatohol HAPI JSON and
+    Fluentd should have it. It is a public file.
+
+You copy the following files to a node that runs RabbitMQ server:
+
+  * `CA/cacert.pem`
+  * `server/key.pem`
+  * `server/cert.pem`
+
+Here are commands for copying the above files:
+
+    [ca-node]% cd /etc
+    [ca-node]% sudo tar cfz hatohol-hapi-json.tar.gz \
+      hatohol-hapi-json/CA/cacert.pem \
+      hatohol-hapi-json/server/key.pem \
+      hatohol-hapi-json/server/cert.pem
+    [ca-node]% scp hatohol-hapi-json.tar.gz rabbimq-node:
+    [ca-node]% sudo rm hatohol-hapi-json.tar.gz
+    [rabbitmq-node]% sudo tar xfz hatohol-hapi-json.tar.gz -C /etc
+    [rabbitmq-node]% sudo chown rabbitmq /etc/hatohol-hapi-json/server/key.pem
+
+Create `/etc/rabbitmq/rabbitmq.config` with the following content:
+
+    [
+      {rabbit, [
+        {ssl_listeners, [5671]},
+        {ssl_options, [
+          {cacertfile, "/etc/hatohol-hapi-json/CA/cacert.pem"},
+          {certfile, "/etc/hatohol-hapi-json/server/cert.pem"},
+          {keyfile, "/etc/hatohol-hapi-json/server/key.pem"},
+          {verify,verify_peer},
+          {fail_if_no_peer_cert,false}
+        ]}
+      ]}
+    ].
+
+Restart RabbitMQ:
+
+    % sudo service rabbitmq-server restart
+
+#### Hatohol HAPI JSON
+
+TODO
 
 - URI for Hatohol HAPI JSON: amqps://hatohol:hatohol-password@xxx.xxx.xxx.xxx/hatohol
-- URI for Fluentd: amqps://fluentd:fluentd-password@xxx.xxx.xxx.xxx/hatohol
 
 #### Monitoring target nodes
 
 TODO
+
+- URI for Fluentd: amqps://fluentd:fluentd-password@xxx.xxx.xxx.xxx/hatohol
 
 You need to set up Fluentd on all monitoring target nodes.
 

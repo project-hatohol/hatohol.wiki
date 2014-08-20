@@ -27,6 +27,8 @@
         * https://github.com/project-hatohol/hatohol/blob/master/CodingConvention.md
 * masterへの追従
     * トピックブランチとmasterブランチがコンフリクトしている場合は、Pull Reqeustを送信する前にコンフリクトを解決しよう
+* ビルドとテストの確認
+    * Pull Requestを送信するまえに、ビルドとテストが通ることを確認しよう
 
 ### Pull Request送信時
 
@@ -34,7 +36,7 @@
     * 互いにコンフリクトする複数のPull Reqeustを送りたい場合は、ベースとなるPull Requestがマージされるまで残りのPull Requestを送信するのは避けよう
         * 注1) 「互いにコンフリクトする」とは、同時にmasterに適用することができない、あるいは同時に適用するとビルドやテストが通らなくなることを意味する
         * 注2) トピックブランチのpushまでは可。むしろ作業状況が他者に見えるように積極的にpushしたほうがよい
-    * ベースのPull Requestがマージされたら、残りの変更はmasterにマージした際に以下の問題がないことを確認してからPull Requestを送ろう
+    * ベースのPull Requestがマージされたら、残りの変更はmasterにマージしたときに以下の問題が発生しないことを改めて確認してからPull Requestを送信しよう
         * コンフリクト
         * ビルドが通らない
         * テストが通らない

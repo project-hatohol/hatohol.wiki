@@ -27,8 +27,8 @@
     * コーディングスタイルがProject Hatoholのルールに合致していることを確認しよう
         * https://github.com/project-hatohol/hatohol/blob/master/CodingConvention.md
 * masterへの追従
-    * トピックブランチとmasterブランチがコンフリクトしている場合は、トピックブランチをrebaseしてコンフリクト
-      を解決してからPull Reqeustを送信しよう
+    * トピックブランチとmasterブランチがコンフリクトしている場合は、Pull Reqeustを送信する前に
+      コンフリクトを解決しよう
 
 ### Pull Request送信時
 

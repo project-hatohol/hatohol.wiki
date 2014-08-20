@@ -23,6 +23,9 @@
 * トピックブランチの作成
     * Project Hatoholへのコミット権がある場合は、トピックブランチはProject Hatoholのリポジトリに作成しよう
         * コミットメールを流すことにより、作業していることや、その内容をチームメンバーに通知するため
+* コーディングスタイル
+    * コーディングスタイルがProject Hatoholのルールに合致していることを確認しよう
+        * https://github.com/project-hatohol/hatohol/blob/master/CodingConvention.md
 
 ### Pull Request送信時
 

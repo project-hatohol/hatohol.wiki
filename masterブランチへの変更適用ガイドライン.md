@@ -35,7 +35,7 @@
     * rebaseした変更は、できるだけ手元でもビルドとテストが通ることも確認してからPull Requestを送ろう
 * 依存関係がある複数のPull Reqeustを送りたい場合
     * 依存関係があることをPull Reqeustのメッセージに記載しよう
-    * 後から送信したPull Requestを先にレビューしなければならないというような、順番が前後するPull Reqeustの送信の仕方は避けよう
+    * 後から送信したPull Requestを先にマージしないと動作しないというような、順番が前後するPull Reqeustの送信の仕方は避けよう
 
 ### masterへのマージ
 

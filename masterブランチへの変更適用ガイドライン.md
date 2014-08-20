@@ -16,13 +16,16 @@
 
 ## マナー
 
-### pull request送信時
+### Pull Request送信時
 
-* コンフリクトする・依存関係があるとわかっているものは、マージされるまでPull Requestを投げるのはできるだけ避けよう
-    * pushまでは可。むしろ作業状況が他者に見えるように積極的にpushしたほうがよい
-    * 依存関係があるPull Requestがマージされたら、rebaseしてからPull Requestを送ろう
-    * rebase後、できるだけ手元でもビルドとテストが通ることも確認しておこう
-* 後から投げたPull Requestを先にレビューしなければならないというように順番が前後する投げ方は避けよう
+* 互いにコンフリクトする複数のPull Reqeustを送りたい場合
+    * 互いにコンフリクトすることわかっている複数のPull Reqeustを送りたい場合は、ベースとなるPull Requestが
+      マージされるまで残りのPull Requestを送信するのは避けよう
+        * 注) pushまでは可。むしろ作業状況が他者に見えるように積極的にpushしたほうがよい
+    * ベースのPull Requestがマージされたら、残りの変更はrebaseしてからPull Requestを送ろう
+    * rebaseした変更は、できるだけ手元でもビルドとテストが通ることも確認してからPull Requestを送ろう
+* 依存関係がある複数のPull Reqeustを送りたい場合
+    * 後から投げたPull Requestを先にレビューしなければならないというように、順番が前後するPull Reqeustの送信は避けよう
 
 ### masterへのマージ
 

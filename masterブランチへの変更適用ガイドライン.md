@@ -25,6 +25,7 @@
     * ベースのPull Requestがマージされたら、残りの変更はrebaseしてからPull Requestを送ろう
     * rebaseした変更は、できるだけ手元でもビルドとテストが通ることも確認してからPull Requestを送ろう
 * 依存関係がある複数のPull Reqeustを送りたい場合
+    * 依存関係があることをPull Reqeustのメッセージに記載しよう
     * 後から投げたPull Requestを先にレビューしなければならないというように、順番が前後するPull Reqeustの送信は避けよう
 
 ### masterへのマージ

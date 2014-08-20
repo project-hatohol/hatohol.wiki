@@ -19,7 +19,7 @@
 ### Pull Request送信時
 
 * 互いにコンフリクトする複数のPull Reqeustを送りたい場合
-    * 互いにコンフリクトすることわかっている複数のPull Reqeustを送りたい場合は、ベースとなるPull Requestが
+    * 互いにコンフリクトすることがわかっている複数のPull Reqeustを送りたい場合は、ベースとなるPull Requestが
       マージされるまで残りのPull Requestを送信するのは避けよう
         * 注) pushまでは可。むしろ作業状況が他者に見えるように積極的にpushしたほうがよい
     * ベースのPull Requestがマージされたら、残りの変更はrebaseしてからPull Requestを送ろう

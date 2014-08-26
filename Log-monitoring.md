@@ -212,9 +212,90 @@ Here are command lines to set up the above authentication information:
     % sudo -u rabbitmq -H /usr/sbin/rabbitmqctl set_permissions -p hatohol hatohol '^gate\..*' '' '.*'
     % sudo -u rabbitmq -H /usr/sbin/rabbitmqctl set_permissions -p hatohol fluentd '^gate\..*' '.*' ''
 
-Set up SSL for security. Hatohol provides a convenience script to set
-up SSL available RabbitMQ. You can get SSL related files by just
-running the following commands
+Set up TLS for security. Hatohol provides convenience scripts to set
+up TLS available RabbitMQ. You can generate TLS related files with
+them.
+
+You need the following hosts:
+
+  * `ca.example.com`: It hosts the certificate authority (CA) of your
+    system. It must be the most secure host in your system.
+  * `rabbitmq.example.com`: It runs RabbitMQ. It uses *server certificate*.
+  * `hatohol.example.com`: It runs Hatohol. It uses *client certificate*.
+  * `node1.example.com`: It runs a service and Fluentd that collects logs
+    for the service. It uses *client certificate*.
+  * `node2.example.com`: Ditto.
+
+First, initialize CA on `ca.example.com`:
+
+    [ca.example.com]% sudo -H /usr/sbin/hatohol-ca-initialize
+    Generating a 2048 bit RSA private key
+    .........................................+++
+    ...............................+++
+    writing new private key to '/var/lib/hatohol/CA/private/cakey.pem'
+    -----
+
+Create a server certificate for RabbitMQ on
+`rabbitmq.example.com`. Don't forget to specify the correct host name:
+
+    [rabbitmq.example.com]% cd /etc/rabbitmq
+    [rabbitmq.example.com]% sudo -u rabbitmq -H /usr/sbin/hatohol-server-certificate-create --host-name rabbitmq.example.com
+    [rabbitmq.example.com]% sudo -u rabbitmq -H /usr/sbin/hatohol-server-certificate-create --host-name rabbitmq.example.com
+    Generating RSA private key, 2048 bit long modulus
+    .+++
+    ..............+++
+    e is 65537 (0x10001)
+
+    The next action:
+    Copy <./req.pem> to CA host and run the following command:
+      % hatohol-ca-sign-server-certificate req.pem
+
+Copy `req.pem` to `ca.example.com` and sign the certificate request by
+your CA:
+
+    [rabbitmq.example.com]% scp req.pem ca.example.com:
+    [ca.example.com]% sudo -H /usr/sbin/hatohol-ca-sign-server-certificate req.pem
+    Using configuration from ./openssl.cnf
+    Check that the request matches the signature
+    Signature ok
+    The Subject's Distinguished Name is as follows
+    commonName            :ASN.1 12:'rabbitmq.example.com'
+    organizationName      :ASN.1 12:'server'
+    Certificate is to be certified until Aug 23 09:22:09 2024 GMT (3650 days)
+
+    Write out database with 1 new entries
+    Data Base Updated
+
+    The next action:
+    Copy <server-cert.pem> to server host and 
+    use it in your application such as RabbitMQ.
+
+Copy `/var/lib/hatohol/CA/cacert.pem` and `server-cert.pem` to
+`rabbitmq.example.com` and use them in RabbitMQ:
+
+    [ca.example.com]% scp /var/lib/hatohol/CA/cacert.pem server-cert.pem rabbitmq.example.com:
+    [rabbitmq.example.com]% sudo -u rabbitmq -H cp cacert.pem server-cert.pem /etc/rabbitmq/
+
+Edit `/etc/rabbitmq/rabbimq.config`:
+
+    [
+      {rabbit, [
+        {ssl_listeners, [5671]},
+        {ssl_options, [
+          {cacertfile, "/etc/rabbitmq/ca-cert.pem"},
+          {certfile, "/etc/rabbitmq/server-cert.pem"},
+          {keyfile, "/etc/rabbitmq/key.pem"},
+          {verify,verify_peer},
+          {fail_if_no_peer_cert,false}
+        ]}
+      ]}
+    ].
+
+Don't forget the last `.`!
+
+
+TODO
+
 
     % sudo mkdir -p /etc/hatohol-hapi-json
     % cd /etc/hatohol-hapi-json

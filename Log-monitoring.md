@@ -285,8 +285,8 @@ Edit `/etc/rabbitmq/rabbimq.config`:
           {cacertfile, "/etc/rabbitmq/ca-cert.pem"},
           {certfile, "/etc/rabbitmq/server-cert.pem"},
           {keyfile, "/etc/rabbitmq/key.pem"},
-          {verify,verify_peer},
-          {fail_if_no_peer_cert,false}
+          {verify, verify_peer},
+          {fail_if_no_peer_cert, false}
         ]}
       ]}
     ].

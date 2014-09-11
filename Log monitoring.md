@@ -458,8 +458,6 @@ Configure Fluentd:
     % sudo chmod g+r /var/log/messages
     % sudo chgrp td-agent /var/log/messages
 
-TODO: Add filter configuration
-
 Create `/etc/td-agent/td-agent.conf`:
 
     <source>

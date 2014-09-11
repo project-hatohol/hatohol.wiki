@@ -178,7 +178,7 @@ following node types:
 The following subsections describe about how to set up each node
 type.
 
-#### CA
+#### Certificate authority (CA)
 
 Set up TLS for security. Hatohol provides convenience scripts to set
 up TLS available RabbitMQ, Hatohol HAPI JSON and Fluentd. You can
@@ -233,11 +233,11 @@ following two users:
   * `hatohol`
     * Purpose: To connect to RabbitMQ from Hatohol HAPI JSON.
     * Password: `hatohol-password`
-    * URI: `amqps://hatohol:hatohol-password@rabbitmq-node/hatohol`
+    * URI: `amqps://hatohol:hatohol-password@rabbitmq.example.com/hatohol`
   * `fluentd`:
     * Purpose: To connect to RabbitMQ from Fluentd.
     * Password: `fluentd-password`
-    * URI: `amqps://fluentd:fluentd-password@rabbitmq-node/hatohol`
+    * URI: `amqps://fluentd:fluentd-password@rabbitmq.example.com/hatohol`
 
 Here are command lines to set up the above authentication information:
 
@@ -268,7 +268,7 @@ your CA:
 
     [rabbitmq.example.com]% scp req.pem ca.example.com:
     [ca.example.com]% sudo -H hatohol-ca-sign-server-certificate req.pem
-    Using configuration from ./openssl.cnf
+    Using configuration from /var/lib/hatohol/openssl.cnf
     Check that the request matches the signature
     Signature ok
     The Subject's Distinguished Name is as follows
@@ -288,9 +288,9 @@ Copy `/var/lib/hatohol/CA/ca-cert.pem` and `server-cert.pem` to
 
     [ca.example.com]% scp /var/lib/hatohol/CA/ca-cert.pem server-cert.pem rabbitmq.example.com:
     [rabbitmq.example.com]% sudo -H mv ca-cert.pem server-cert.pem /etc/rabbitmq/
-    [rabbitmq.example.com]% sudo -H chown -R root:root /etc/rabbitmq/
+    [rabbitmq.example.com]% sudo -H chown -R rabbitmq:rabbitmq /etc/rabbitmq/
 
-Edit `/etc/rabbitmq/rabbimq.config`:
+Edit `/etc/rabbitmq/rabbitmq.config`:
 
     [
       {rabbit, [
@@ -374,75 +374,27 @@ Copy `/var/lib/hatohol/CA/ca-cert.pem` and `client-cert.pem` to
 
     [ca.example.com]% scp /var/lib/hatohol/CA/ca-cert.pem client-cert.pem hatohol.example.com:
     [hatohol.example.com]% sudo -H mv ca-cert.pem client-cert.pem /etc/hatohol/
-    [hatohol.example.com]% sudo -H chown -R root:root /etc/hatohol/
+    [hatohol.example.com]% sudo -H chown -R hatohol:hatohol /etc/hatohol/
 
 TODO: Register HAPI JSON entry with TLS configuration on Web UI
 
-    % sudo mkdir -p /etc/hatohol-hapi-json
-    % cd /etc/hatohol-hapi-json
-    % sudo /usr/share/hatohol/ssl/create-certificate.sh
+  * Specify CA certificate at `/etc/hatohol/ca-cert.pem`.
+  * Specify client key at `/etc/hatohol/key.pem`.
+  * Specify client certificate at `/etc/hatohol/client-cert.pem`.
+  * Use `amqps://hatohol:hatohol-password@rabbitmq.example.com/hatohol` as broker URL.
 
-Here are important files created by the convenience script:
+Confirm that the following message exists in `/var/log/messages`:
 
-  * `CA/cacert.pem`: CA certificate. All nodes, RabbitMQ, Hatohol HAPI
-    JSON and Fluentd, should have it. It is a public file.
-  * `server/key.pem`: Server key. Only RabbitMQ should have it. It is
-    a secret file. You should set `600` permission.
-  * `server/cert.pem`: Server certificate. Only RabbitMQ should have it.
-    It is a public file.
-  * `client/key.pem`: Client key. Hatohol HAPI JSON and Fluentd should
-    have it. It is a secret file. You should set `600` permission.
-  * `client/cert.pem`: Client certificate. Hatohol HAPI JSON and
-    Fluentd should have it. It is a public file.
+    [INFO] <AMQPConsumer.cc:52> Broker URL: <amqps://rabbitmq.example.com:5671/hatohol>
+    [INFO] <AMQPConsumer.cc:378> Queue: <gate.1>
 
-You copy the following files to a node that runs RabbitMQ server:
+The number after `gate.` (`1` in the example) may be
+different. `gate.1` is used later to set up monitoring target
+nodes. Remember it.
 
-  * `CA/cacert.pem`
-  * `server/key.pem`
-  * `server/cert.pem`
-
-Here are commands for copying the above files:
-
-    [ca-node]% cd /etc
-    [ca-node]% sudo tar cfz hatohol-hapi-json.tar.gz \
-      hatohol-hapi-json/CA/cacert.pem \
-      hatohol-hapi-json/server/key.pem \
-      hatohol-hapi-json/server/cert.pem
-    [ca-node]% scp hatohol-hapi-json.tar.gz rabbimq-node:
-    [ca-node]% sudo rm hatohol-hapi-json.tar.gz
-    [rabbitmq-node]% sudo tar xfz hatohol-hapi-json.tar.gz -C /etc
-    [rabbitmq-node]% sudo chown rabbitmq /etc/hatohol-hapi-json/server/key.pem
-
-Create `/etc/rabbitmq/rabbitmq.config` with the following content:
-
-    [
-      {rabbit, [
-        {ssl_listeners, [5671]},
-        {ssl_options, [
-          {cacertfile, "/etc/hatohol-hapi-json/CA/cacert.pem"},
-          {certfile, "/etc/hatohol-hapi-json/server/cert.pem"},
-          {keyfile, "/etc/hatohol-hapi-json/server/key.pem"},
-          {verify,verify_peer},
-          {fail_if_no_peer_cert,false}
-        ]}
-      ]}
-    ].
-
-Restart RabbitMQ:
-
-    % sudo service rabbitmq-server restart
-
-#### Hatohol HAPI JSON
-
-TODO
-
-- URI for Hatohol HAPI JSON: amqps://hatohol:hatohol-password@xxx.xxx.xxx.xxx/hatohol
+Now, you can pulls events from RabbitMQ.
 
 #### Monitoring target nodes
-
-TODO
-
-- URI for Fluentd: amqps://fluentd:fluentd-password@xxx.xxx.xxx.xxx/hatohol
 
 You need to set up Fluentd on all monitoring target nodes.
 
@@ -457,33 +409,97 @@ Install and run ntpd:
     % sudo chkconfig ntpd on
     % sudo service ntpd start
 
-Install and run Fluentd:
+Install Fluentd:
 
     % curl -L http://toolbelt.treasuredata.com/sh/install-redhat.sh | sh
     % sudo chkconfig td-agent on
-    % sudo service td-agent start
 
 Note: td-agent is a Fluentd distribution provided by Treasure Data,
 Inc.. Td-agent provides init script. So it is suitable for server use.
 
-Configuration:
+Install plugins:
+
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-hatohol
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-grep
+
+Create a client certificate for Fluentd on
+`node1.example.com`. Don't forget to specify the correct host name:
+
+    [node1.example.com]% cd /etc/td-agent
+    [node1.example.com]% sudo -H curl -O https://raw.githubusercontent.com/project-hatohol/hatohol/master/server/data/tls/hatohol-client-certificate-create
+    [node1.example.com]% sudo -H chmod +x hatohol-client-certificate-create
+    [node1.example.com]% sudo -H ./hatohol-client-certificate-create --host-name node1.example.com
+    Generating RSA private key, 2048 bit long modulus
+    .......+++
+    ..........................................................+++
+    e is 65537 (0x10001)
+
+    The next action:
+    Copy <./req.pem> to CA host and run the following command:
+      % hatohol-ca-sign-client-certificate req.pem
+
+Copy `req.pem` to `ca.example.com` and sign the certificate request by
+your CA:
+
+    [node1.example.com]% scp req.pem ca.example.com:
+    [ca.example.com]% sudo -H hatohol-ca-sign-client-certificate req.pem
+
+Copy `/var/lib/hatohol/CA/ca-cert.pem` and `client-cert.pem` to
+`node1.example.com` and use them in Fluentd:
+
+    [ca.example.com]% scp /var/lib/hatohol/CA/ca-cert.pem client-cert.pem node1.example.com:
+    [node1.example.com]% sudo -H mv ca-cert.pem client-cert.pem /etc/td-agent/
+    [node1.example.com]% sudo -H chown -R root:root /etc/td-agent/
+    [node1.example.com]% sudo -H chown -R td-agent:td-agent /etc/td-agent/key.pem
+
+Configure Fluentd:
+
+    % sudo mkdir -p /var/spool/td-agent/buffer/
+    % sudo chmod g+r /var/log/messages
+    % sudo chgrp td-agent /var/log/messages
+
+TODO: Add filter configuration
+
+Create `/etc/td-agent/td-agent.conf`:
 
     <source>
       type forward
     </source>
 
+    <source>
+      type tail
+      format syslog
+      path /var/log/messages
+      pos_file /var/log/td-agent/messages.pos
+      tag syslog.messages
+    </source>
+
+    <match syslog.**>
+      type grep
+      regexp1 message ERR
+      add_tag_prefix hatohol
+    </match>
+
     <match hatohol.**>
       type hatohol
 
-      buffer_path /var/spool/fluentd/buffer
+      buffer_type file
+      buffer_path /var/log/td-agent/buffer/hatohol
       flush_interval 1
 
-      url "amqps://fluentd-user:fluentd-password@rabbitmq-node/hatohol"
+      url amqps://fluentd:fluentd-password@rabbitmq.example.com/hatohol
 
-      tls_cert "/etc/hatohol-hapi-json/client/cert.pem"
-      tls_key "/etc/hatohol-hapi-json/client/key.pem"
-      tls_ca_certificates ["/etc/hatohol-hapi-json/CA/ca-cert.pem"]
+      tls_cert /etc/td-agent/client-cert.pem
+      tls_key /etc/td-agent/key.pem
+      tls_ca_certificates ["/etc/td-agent/ca-cert.pem"]
 
-      queue_name "gate.1"
+      queue_name gate.1
     </match>
 
+Note that `queue_name` value (`gate.1` in the above configuration) must be the same value of the output by Hatohol HAPI JSON. Hatohol HAPI JSON outputs the following message at start:
+
+    [INFO] <AMQPConsumer.cc:378> Queue: <gate.1>
+
+Start Fluentd:
+
+    % sudo service td-agent start

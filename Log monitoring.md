@@ -599,6 +599,10 @@ Create `/etc/td-agent/td-agent.conf`:
       </server>
     </match>
 
+Start Fluentd:
+
+    % sudo service td-agent start
+
 #### AMQP producer node
 
 You need to set up Fluentd on AMQP producer node.
@@ -685,3 +689,190 @@ Create `/etc/td-agent/td-agent.conf`:
 
       queue_name gate.1
     </match>
+
+Start Fluentd:
+
+    % sudo service td-agent start
+
+Try the following command to confirm your system works well on
+`node1.example.com`:
+
+    [node1.example.com]% logger 'ERR: error message'
+
+The command logs a message that has "ERR" keyword into
+`/var/log/messages`. Fluentd on `node1.example.com` will collect the
+message and forward it to Fluentd on `producer.example.com` with
+secure connection. Fluentd on `producer.example.com` will receive the
+message with secure connection and push it to RabbitMQ. Hatohol HAPI
+JSON pulls the message from RabbitMQ and register to the Hatohol
+database.
+
+You will find the message in event list page on Hatohol client.
+
+### Monitoring target nodes + log select nodes + AMQP producer node architecture
+
+In monitoring target nodes + log select nodes + AMQP producer node
+architecture, you need to set up the following node types:
+
+  - Certificate authority (CA)
+  - AMQP broker (RabbitMQ)
+  - Hatohol HAPI JSON
+  - Monitoring target nodes
+  - Log select nodes <- NEW!
+  - AMQP producer node
+
+The following subsections describe about how to set up "monitoring
+target nodes" type and "log select node" type. See the above sections
+for other types.
+
+We use the following as the secret key to forward messages between
+Fluentd with secure connection:
+
+    fluentd-secret
+
+Here are host names of monitoring target nodes:
+
+  - node1.example.com
+  - node2.example.com
+  - node3.example.com
+
+Here are host names of log select nodes:
+
+  - select1.example.com
+  - select2.example.com
+
+Here is the host name of AMQP producer node:
+
+  - producer.example.com
+
+#### Monitoring target nodes
+
+You need to set up Fluentd on all monitoring target nodes.
+
+Fluentd recommends to install ntpd to use valid timestamp.
+
+See also:
+[Before Installing Fluentd | Fluentd](http://docs.fluentd.org/articles/before-install)
+
+Install and run ntpd:
+
+    % sudo yum install -y ntp
+    % sudo chkconfig ntpd on
+    % sudo service ntpd start
+
+Install Fluentd:
+
+    % curl -L http://toolbelt.treasuredata.com/sh/install-redhat.sh | sh
+    % sudo chkconfig td-agent on
+
+Note: td-agent is a Fluentd distribution provided by Treasure Data,
+Inc.. Td-agent provides init script. So it is suitable for server use.
+
+Install plugins:
+
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-secure-forward
+
+Configure Fluentd:
+
+    % sudo chmod g+r /var/log/messages
+    % sudo chgrp td-agent /var/log/messages
+
+Create `/etc/td-agent/td-agent.conf`:
+
+    <source>
+      type tail
+      format syslog
+      path /var/log/messages
+      pos_file /var/log/td-agent/messages.pos
+      tag syslog.messages
+    </source>
+
+    <match syslog.**>
+      type secure_forward
+      shared_key fluentd-secret
+      self_hostname node1.example.com
+      <server>
+        host select1.example.com
+      </server>
+      <server>
+        host select2.example.com
+      </server>
+    </match>
+
+Start Fluentd:
+
+    % sudo service td-agent start
+
+#### Log select nodes
+
+You need to set up Fluentd on all log select nodes.
+
+Fluentd recommends to install ntpd to use valid timestamp.
+
+See also:
+[Before Installing Fluentd | Fluentd](http://docs.fluentd.org/articles/before-install)
+
+Install and run ntpd:
+
+    % sudo yum install -y ntp
+    % sudo chkconfig ntpd on
+    % sudo service ntpd start
+
+Install Fluentd:
+
+    % curl -L http://toolbelt.treasuredata.com/sh/install-redhat.sh | sh
+    % sudo chkconfig td-agent on
+
+Note: td-agent is a Fluentd distribution provided by Treasure Data,
+Inc.. Td-agent provides init script. So it is suitable for server use.
+
+Install plugins:
+
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-grep
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-secure-forward
+
+Create `/etc/td-agent/td-agent.conf`:
+
+    <source>
+      type secure_forward
+      shared_key fluentd-secret
+      self_hostname select1.example.com
+      cert_auto_generate yes
+    </source>
+
+    <match syslog.**>
+      type grep
+      regexp1 message ERR
+      add_tag_prefix hatohol
+    </match>
+
+    <match hatohol.**>
+      type secure_forward
+      shared_key fluentd-secret
+      self_hostname select1.example.com
+      <server>
+        host producer.example.com
+      </server>
+    </match>
+
+Start Fluentd:
+
+    % sudo service td-agent start
+
+Try the following command to confirm your system works well on
+`node1.example.com`:
+
+    [node1.example.com]% logger 'ERR: error message'
+
+The command logs a message that has "ERR" keyword into
+`/var/log/messages`. Fluentd on `node1.example.com` will collect
+messages and forward them to Fluentd on `select1.example.com` with
+secure connection. Fluentd on `select1.example.com` will receive
+messages with secure connection, select target messages and forward
+them to Fluentd on `producer.example.com with secure
+connection. Fluentd on `producer.example.com` will receive selected
+messages with secure connection and push them to RabbitMQ. Hatohol
+HAPI JSON pulls messages from RabbitMQ and register them to the
+Hatohol database.
+
+You will find the message in event list page on Hatohol client.

@@ -206,7 +206,7 @@ Initialize CA on `ca.example.com`:
     Generating a 2048 bit RSA private key
     .........................................+++
     ...............................+++
-    writing new private key to '/var/lib/hatohol/CA/private/cakey.pem'
+    writing new private key to '/var/lib/hatohol/CA/private/ca-key.pem'
     -----
 
 You need to log in to the CA host to sign server certificate and
@@ -494,10 +494,23 @@ Create `/etc/td-agent/td-agent.conf`:
       queue_name gate.1
     </match>
 
-Note that `queue_name` value (`gate.1` in the above configuration) must be the same value of the output by Hatohol HAPI JSON. Hatohol HAPI JSON outputs the following message at start:
+Note that `queue_name` value (`gate.1` in the above configuration)
+must be the same value of the output by Hatohol HAPI JSON. Hatohol
+HAPI JSON outputs the following message at start:
 
     [INFO] <AMQPConsumer.cc:378> Queue: <gate.1>
 
 Start Fluentd:
 
     % sudo service td-agent start
+
+Try the following command to confirm your system works well:
+
+    % logger 'ERR: error message'
+
+The command logs a message that has "ERR" keyword into
+`/var/log/messages`. Fluentd will collect the message and push it to
+RabbitMQ. Hatohol HAPI JSON pulls the message from RabbitMQ and
+register to the Hatohol database.
+
+You will find the message in event list page on Hatohol client.

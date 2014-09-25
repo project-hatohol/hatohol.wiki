@@ -461,10 +461,6 @@ Configure Fluentd:
 Create `/etc/td-agent/td-agent.conf`:
 
     <source>
-      type forward
-    </source>
-
-    <source>
       type tail
       format syslog
       path /var/log/messages
@@ -514,3 +510,178 @@ RabbitMQ. Hatohol HAPI JSON pulls the message from RabbitMQ and
 register to the Hatohol database.
 
 You will find the message in event list page on Hatohol client.
+
+### Monitoring target nodes + AMQP producer node architecture
+
+In monitoring target nodes + AMQP producer node architecture, you need
+to set up the following node types:
+
+  - Certificate authority (CA)
+  - AMQP broker (RabbitMQ)
+  - Hatohol HAPI JSON
+  - Monitoring target nodes
+  - AMQP producer node <- NEW!
+
+The following subsections describe about how to set up "monitoring
+target nodes" type and "AMQP producer node" type. See the above
+sections for other types.
+
+We use the following as the secret key to forward messages between
+Fluentd with secure connection:
+
+    fluentd-secret
+
+Here are host names of monitoring target nodes:
+
+  - node1.example.com
+  - node2.example.com
+  - node3.example.com
+
+Here is the host name of AMQP producer node:
+
+  - producer.example.com
+
+#### Monitoring target nodes
+
+You need to set up Fluentd on all monitoring target nodes.
+
+Fluentd recommends to install ntpd to use valid timestamp.
+
+See also:
+[Before Installing Fluentd | Fluentd](http://docs.fluentd.org/articles/before-install)
+
+Install and run ntpd:
+
+    % sudo yum install -y ntp
+    % sudo chkconfig ntpd on
+    % sudo service ntpd start
+
+Install Fluentd:
+
+    % curl -L http://toolbelt.treasuredata.com/sh/install-redhat.sh | sh
+    % sudo chkconfig td-agent on
+
+Note: td-agent is a Fluentd distribution provided by Treasure Data,
+Inc.. Td-agent provides init script. So it is suitable for server use.
+
+Install plugins:
+
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-grep
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-secure-forward
+
+Configure Fluentd:
+
+    % sudo chmod g+r /var/log/messages
+    % sudo chgrp td-agent /var/log/messages
+
+Create `/etc/td-agent/td-agent.conf`:
+
+    <source>
+      type tail
+      format syslog
+      path /var/log/messages
+      pos_file /var/log/td-agent/messages.pos
+      tag syslog.messages
+    </source>
+
+    <match syslog.**>
+      type grep
+      regexp1 message ERR
+      add_tag_prefix hatohol
+    </match>
+
+    <match hatohol.**>
+      type secure_forward
+      shared_key fluentd-secret
+      self_hostname node1.example.com
+      <server>
+        host producer.example.com
+      </server>
+    </match>
+
+#### AMQP producer node
+
+You need to set up Fluentd on AMQP producer node.
+
+Fluentd recommends to install ntpd to use valid timestamp.
+
+See also:
+[Before Installing Fluentd | Fluentd](http://docs.fluentd.org/articles/before-install)
+
+Install and run ntpd:
+
+    % sudo yum install -y ntp
+    % sudo chkconfig ntpd on
+    % sudo service ntpd start
+
+Install Fluentd:
+
+    % curl -L http://toolbelt.treasuredata.com/sh/install-redhat.sh | sh
+    % sudo chkconfig td-agent on
+
+Note: td-agent is a Fluentd distribution provided by Treasure Data,
+Inc.. Td-agent provides init script. So it is suitable for server use.
+
+Install plugins:
+
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-secure-forward
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-hatohol
+
+Create a client certificate for Fluentd on
+`producer.example.com`. Don't forget to specify the correct host name:
+
+    [node1.example.com]% cd /etc/td-agent
+    [node1.example.com]% sudo -H curl -O https://raw.githubusercontent.com/project-hatohol/hatohol/master/server/data/tls/hatohol-client-certificate-create
+    [node1.example.com]% sudo -H chmod +x hatohol-client-certificate-create
+    [node1.example.com]% sudo -H ./hatohol-client-certificate-create --host-name producer.example.com
+    Generating RSA private key, 2048 bit long modulus
+    .......+++
+    ..........................................................+++
+    e is 65537 (0x10001)
+
+    The next action:
+    Copy <./req.pem> to CA host and run the following command:
+      % hatohol-ca-sign-client-certificate req.pem
+
+Copy `req.pem` to `ca.example.com` and sign the certificate request by
+your CA:
+
+    [producer.example.com]% scp req.pem ca.example.com:
+    [ca.example.com]% sudo -H hatohol-ca-sign-client-certificate req.pem
+
+Copy `/var/lib/hatohol/CA/ca-cert.pem` and `client-cert.pem` to
+`producer.example.com` and use them in Fluentd:
+
+    [ca.example.com]% scp /var/lib/hatohol/CA/ca-cert.pem client-cert.pem producer.example.com:
+    [producer.example.com]% sudo -H mv ca-cert.pem client-cert.pem /etc/td-agent/
+    [producer.example.com]% sudo -H chown -R root:root /etc/td-agent/
+    [producer.example.com]% sudo -H chown -R td-agent:td-agent /etc/td-agent/key.pem
+
+Configure Fluentd:
+
+    % sudo mkdir -p /var/spool/td-agent/buffer/
+
+Create `/etc/td-agent/td-agent.conf`:
+
+    <source>
+      type secure_forward
+      shared_key fluentd-secret
+      self_hostname producer.example.com
+      cert_auto_generate yes
+    </source>
+
+    <match hatohol.**>
+      type hatohol
+
+      buffer_type file
+      buffer_path /var/log/td-agent/buffer/hatohol
+      flush_interval 1
+
+      url amqps://fluentd:fluentd-password@rabbitmq.example.com/hatohol
+
+      tls_cert /etc/td-agent/client-cert.pem
+      tls_key /etc/td-agent/key.pem
+      tls_ca_certificates ["/etc/td-agent/ca-cert.pem"]
+
+      queue_name gate.1
+    </match>

@@ -36,5 +36,6 @@ At the first step Hatohol supports [Redmine](http://www.redmine.org/) as the inc
 ### Test
 
 * Open the events page.
-* See "Issue" column.
-    * When an issue is successfully posted, a link is shown on the cell.
+* See "Incident" column.
+    * When an incident is successfully posted, a link is shown on the cell.
+    * When the status of the incident is changed at the incident tracking server, it will be synchronized automatically.

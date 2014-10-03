@@ -15,3 +15,15 @@
 * Read Logs with a specified time range.
 * Physical host machine and Hypervisor that run the target (virtual) machine.
 
+# Survey
+
+## Graph Libraries
+
+### Requirements
+
+* Compatible with GPLv2 or later
+* Don't depend on external sites (Don't need internet access)
+
+### JavaScript
+
+* http://sixrevisions.com/javascript/20-fresh-javascript-data-visualization-libraries/

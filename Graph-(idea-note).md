@@ -29,7 +29,7 @@
 
 ### JavaScript
 
-Although there are many libraries for JavaScript, probably only a few libraries are matched with requirements.
+Although there are many libraries for JavaScript, probably only a few libraries match with requirements.
 
 * http://sixrevisions.com/javascript/20-fresh-javascript-data-visualization-libraries/
 * jQuery Visualize: https://github.com/filamentgroup/jQuery-Visualize

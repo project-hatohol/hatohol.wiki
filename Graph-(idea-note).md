@@ -6,13 +6,16 @@
     * I want to do so to understand the technologies well and have a room for flexibility.
 
 # Required functions for drawing graph
-* Read values with a specified time rage.
+* Fetch values with a specified time rage.
     * Parameters to query data
         * Host Name (or ID)
         * Time rage
         * Item ID
     * Binning in Hatohol server is needed. 
-* Read Logs with a specified time range.
+* Fetch Logs with a specified time range.
+* Fetch units
+    * Although they are included in "Item" of Zabbix, Hatohol doesn't store them.
+    * How about Nagios?
 * Physical host machine and Hypervisor that run the target (virtual) machine.
 
 # Survey

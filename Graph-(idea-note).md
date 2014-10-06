@@ -45,3 +45,10 @@ Although there are many libraries for JavaScript, probably only a few libraries 
 
 According to the above code, Zabbix uses "trend" data or aggregation functions of SQL to reduce
 history data to fetch. But Zabbix API doesn't provide both methods. How should we reduce it?
+
+Related Zabbix API:
+
+* History: https://www.zabbix.com/documentation/2.0/manual/appendix/api/history
+* Item: https://www.zabbix.com/documentation/2.0/manual/appendix/api/item
+* Graph: https://www.zabbix.com/documentation/2.0/manual/appendix/api/graph
+* Graph item: https://www.zabbix.com/documentation/2.0/manual/appendix/api/graphitem

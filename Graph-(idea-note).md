@@ -37,7 +37,7 @@ Although there are many libraries for JavaScript, probably only a few libraries 
 * jqPlot: http://www.jqplot.com/
 * Timeplot: http://www.simile-widgets.org/timeplot/
 
-## Selecting history data
+## Fetching history data
 
 ### Zabbix
 

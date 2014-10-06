@@ -53,7 +53,7 @@ Related Zabbix API:
 * Graph: https://www.zabbix.com/documentation/2.0/manual/appendix/api/graph
 * Graph item: https://www.zabbix.com/documentation/2.0/manual/appendix/api/graphitem
 
-Probably there are only 3 way for us:
+Probably there are only 3 ways for us:
 
 * Fetch all history data
 * Add such API to Zabbix

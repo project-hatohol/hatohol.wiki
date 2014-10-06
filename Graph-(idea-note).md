@@ -39,4 +39,4 @@ Although there are many libraries for JavaScript, probably only a few libraries 
 
 ## Selecting history data
 
-* Zabbix: frontends/php/include/classes/graphdraw/CLineGraphDraw.php
+* Zabbix: frontends/php/include/classes/graphdraw/CLineGraphDraw.php: selectData()

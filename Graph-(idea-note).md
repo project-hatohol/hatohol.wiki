@@ -36,3 +36,7 @@ Although there are many libraries for JavaScript, probably only a few libraries 
 * NVD3: http://nvd3.org/
 * jqPlot: http://www.jqplot.com/
 * Timeplot: http://www.simile-widgets.org/timeplot/
+
+## Selecting history data
+
+* Zabbix: frontends/php/include/classes/graphdraw/CLineGraphDraw.php

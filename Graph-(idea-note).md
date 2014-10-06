@@ -55,6 +55,6 @@ Related Zabbix API:
 
 Probably there are only 3 ways for us:
 
-* Fetch all history data
+* Fetch all history data in the time range
 * Add such API to Zabbix
 * Fetch from MySQL directly

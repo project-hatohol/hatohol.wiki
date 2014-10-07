@@ -57,4 +57,4 @@ Probably there are only 3 ways for us:
 
 * Fetch all history data in the time range
 * Add such API to Zabbix
-* Fetch from MySQL directly
+* Fetch from Zabbix's DB (MySQL, PostgreSQL, Oracle...) directly

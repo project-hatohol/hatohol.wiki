@@ -41,7 +41,8 @@ Although there are many libraries for JavaScript, probably only a few libraries 
 
 ### Zabbix
 
-* frontends/php/include/classes/graphdraw/CLineGraphDraw.php: selectData()
+* frontends/php/include/classes/class.cchart.php: selectData() (Zabbix 2.0)
+* frontends/php/include/classes/graphdraw/CLineGraphDraw.php: selectData() (Zabbix 2.2)
 
 According to the above code, Zabbix uses "trend" data or aggregation functions of SQL to reduce
 history data to fetch. But Zabbix API doesn't provide both methods. How should we reduce it?

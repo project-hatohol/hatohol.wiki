@@ -376,7 +376,13 @@ Copy `/var/lib/hatohol/CA/ca-cert.pem` and `client-cert.pem` to
     [hatohol.example.com]% sudo -H mv ca-cert.pem client-cert.pem /etc/hatohol/
     [hatohol.example.com]% sudo -H chown -R hatohol:hatohol /etc/hatohol/
 
-TODO: Register HAPI JSON entry with TLS configuration on Web UI
+Register HAPI JSON entry with TLS configuration on Web UI.
+
+The following screenshot is the one of Hatohol 14.09. The latest Hatohol may provide more improved UI.
+
+![HAPI JSON configuration Web UI](https://raw.githubusercontent.com/wiki/project-hatohol/hatohol/hatohol-hapi-json-add-ui.png)
+
+Use the following configurations:
 
   * Specify CA certificate at `/etc/hatohol/ca-cert.pem`.
   * Specify client key at `/etc/hatohol/key.pem`.

@@ -87,9 +87,69 @@ You need to set up the following node types:
 
 The following subsections describe about how to set up each node type.
 
+### All nodes
+
+You need to set up Fluentd on all nodes. This section describes common
+set up procedure.
+
+Fluentd recommends to install ntpd to use valid timestamp.
+
+See also:
+[Before Installing Fluentd | Fluentd](http://docs.fluentd.org/articles/before-install)
+
+Install and run ntpd:
+
+    % sudo yum install -y ntp
+    % sudo chkconfig ntpd on
+    % sudo service ntpd start
+
+Install Fluentd:
+
+    % curl -L http://toolbelt.treasuredata.com/sh/install-redhat.sh | sh
+    % sudo chkconfig td-agent on
+
+Note: td-agent is a Fluentd distribution provided by Treasure Data,
+Inc.. Td-agent provides init script. So it is suitable for server use.
+
 ### Log archive node
 
-TODO
+Install the following Fluentd plugins:
+
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-forest
+
+Configure Fluentd:
+
+    % sudo mkdir -p /var/log/archive/
+    % sudo chown -R td-agent:td-agent /var/log/archive/
+
+Create `/etc/td-agent/td-agent.conf`:
+
+    <source>
+      type secure_forward
+      shared_key fluentd-secret
+      self_hostname archiver1.example.com
+      cert_auto_generate yes
+    </source>
+
+    <match message.**>
+      type forest
+      remove_prefix message
+      escape_tag_separator /
+      subtype file
+      <template>
+        path /var/log/archive/${escaped_tag}
+        compress gz
+        format single_value
+      </template>
+    </match>
+
+A log archive node expects message tag is the following format:
+
+    message.${host_name}.${log_type}
+
+For example:
+
+    message.node1.httpd
 
 ### Log routing node
 
@@ -97,4 +157,36 @@ TODO
 
 ### Monitoring target node
 
-TODO
+Install the following Fluentd plugins:
+
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-config-expander
+
+Configure Fluentd:
+
+    % sudo chmod g+r /var/log/messages
+    % sudo chgrp td-agent /var/log/messages
+
+Create `/etc/td-agent/td-agent.conf`:
+
+    <source>
+      type config_expander
+      <config>
+        type tail
+        path /var/log/messages
+        pos_file /var/log/td-agent/messages.pos
+        tag message.${hostname}.messages
+        format none
+      </config>
+    </source>
+
+    <match message.**>
+      type secure_forward
+      shared_key fluentd-secret
+      self_hostname node1.example.com
+      <server>
+        host router1.example.com
+      </server>
+      <server>
+        host router2.example.com
+      </server>
+    </match>

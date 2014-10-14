@@ -116,9 +116,12 @@ Inc.. Td-agent provides init script. So it is suitable for server use.
 Install the following Fluentd plugins:
 
     % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-forest
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-sort
 
 Configure Fluentd:
 
+    % sudo mkdir -p /var/spool/td-agent/buffer/
+    % sudo chown -R td-agent:td-agent /var/spool/td-agent/
     % sudo mkdir -p /var/log/archive/
     % sudo chown -R td-agent:td-agent /var/log/archive/
 
@@ -132,8 +135,16 @@ Create `/etc/td-agent/td-agent.conf`:
     </source>
 
     <match message.**>
+      type sort
+      add_tag_prefix sorted.
+      buffer_type file
+      buffer_path /var/spool/td-agent/buffer/sort
+      flush_interval 60
+    </match>
+
+    <match sorted.message.**>
       type forest
-      remove_prefix message
+      remove_prefix sorted.message
       escape_tag_separator /
       subtype file
       <template>
@@ -150,6 +161,19 @@ A log archive node expects message tag is the following format:
 For example:
 
     message.node1.httpd
+
+Fluentd doesn't guarantee message order. It means that archived logs
+may be out of order. `fluent-plugin-sort` plugin reduces the case.
+
+`fluent-plugin-sort` keeps received messages before storing
+files. `fluent-plugin-sort` sorts buffered messages when buffer is
+flushed. It will reduce out of order logs but it's not perfect. Some
+logs may be out of order.
+
+You can reduce out of order logs by increasing `flush_interval`
+parameter in `type sort` configuration. If its value is large, many
+messages will be sorted at once. It reduces out of order logs. But
+large flush interval delays log archive. Tune the parameter carefully.
 
 ### Log routing node
 

@@ -461,6 +461,7 @@ Copy `/var/lib/hatohol/CA/ca-cert.pem` and `client-cert.pem` to
 Configure Fluentd:
 
     % sudo mkdir -p /var/spool/td-agent/buffer/
+    % sudo chown -R td-agent:td-agent /var/spool/td-agent/buffer/
     % sudo chmod g+r /var/log/messages
     % sudo chgrp td-agent /var/log/messages
 
@@ -484,7 +485,7 @@ Create `/etc/td-agent/td-agent.conf`:
       type hatohol
 
       buffer_type file
-      buffer_path /var/log/td-agent/buffer/hatohol
+      buffer_path /var/spool/td-agent/buffer/hatohol
       flush_interval 1
 
       url amqps://fluentd:fluentd-password@rabbitmq.example.com/hatohol
@@ -670,6 +671,7 @@ Copy `/var/lib/hatohol/CA/ca-cert.pem` and `client-cert.pem` to
 Configure Fluentd:
 
     % sudo mkdir -p /var/spool/td-agent/buffer/
+    % sudo chown -R td-agent:td-agent /var/spool/td-agent/buffer/
 
 Create `/etc/td-agent/td-agent.conf`:
 
@@ -684,7 +686,7 @@ Create `/etc/td-agent/td-agent.conf`:
       type hatohol
 
       buffer_type file
-      buffer_path /var/log/td-agent/buffer/hatohol
+      buffer_path /var/spool/td-agent/buffer/hatohol
       flush_interval 1
 
       url amqps://fluentd:fluentd-password@rabbitmq.example.com/hatohol

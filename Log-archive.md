@@ -177,7 +177,41 @@ large flush interval delays log archive. Tune the parameter carefully.
 
 ### Log routing node
 
-TODO
+Install the following Fluentd plugins:
+
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-config-expander
+
+Configure Fluentd:
+
+    % sudo mkdir -p /var/spool/td-agent/buffer/
+    % sudo chown -R td-agent:td-agent /var/spool/td-agent/
+
+Create `/etc/td-agent/td-agent.conf`:
+
+    <source>
+      type secure_forward
+      shared_key fluentd-secret
+      self_hostname router1.example.com
+      cert_auto_generate yes
+    </source>
+
+    <match message.**>
+      type forest
+      subtype secure_forward
+      <template>
+        shared_key fluentd-secret
+        self_hostname router1.example.com
+      </template>
+      <case message.node1.**>
+        host router1.example.com
+      </case>
+      <case message.node2.**>
+        host router1.example.com
+      </case>
+      <case **>
+        host router2.example.com
+      </case>
+    </match>
 
 ### Monitoring target node
 

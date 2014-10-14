@@ -461,7 +461,7 @@ Copy `/var/lib/hatohol/CA/ca-cert.pem` and `client-cert.pem` to
 Configure Fluentd:
 
     % sudo mkdir -p /var/spool/td-agent/buffer/
-    % sudo chown -R td-agent:td-agent /var/spool/td-agent/buffer/
+    % sudo chown -R td-agent:td-agent /var/spool/td-agent/
     % sudo chmod g+r /var/log/messages
     % sudo chgrp td-agent /var/log/messages
 
@@ -671,7 +671,7 @@ Copy `/var/lib/hatohol/CA/ca-cert.pem` and `client-cert.pem` to
 Configure Fluentd:
 
     % sudo mkdir -p /var/spool/td-agent/buffer/
-    % sudo chown -R td-agent:td-agent /var/spool/td-agent/buffer/
+    % sudo chown -R td-agent:td-agent /var/spool/td-agent/
 
 Create `/etc/td-agent/td-agent.conf`:
 

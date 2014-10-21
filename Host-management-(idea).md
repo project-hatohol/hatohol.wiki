@@ -19,4 +19,5 @@
 
 # API
 * getHypervisor(VM Host ID)
-* doCommand (VM Host ID)
+* getChildren(HostID)
+* doCommand (Host ID)

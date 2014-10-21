@@ -211,6 +211,10 @@ Create `/etc/td-agent/td-agent.conf`:
       <case **>
         host router2.example.com
       </case>
+
+      buffer_type file
+      buffer_path /var/spool/td-agent/buffer/secure-forward
+      flush_interval 1
     </match>
 
 ### Monitoring target node
@@ -221,6 +225,8 @@ Install the following Fluentd plugins:
 
 Configure Fluentd:
 
+    % sudo mkdir -p /var/spool/td-agent/buffer/
+    % sudo chown -R td-agent:td-agent /var/spool/td-agent/
     % sudo chmod g+r /var/log/messages
     % sudo chgrp td-agent /var/log/messages
 
@@ -247,4 +253,8 @@ Create `/etc/td-agent/td-agent.conf`:
       <server>
         host router2.example.com
       </server>
+
+      buffer_type file
+      buffer_path /var/spool/td-agent/buffer/secure-forward
+      flush_interval 1
     </match>

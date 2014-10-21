@@ -580,6 +580,8 @@ Configure Fluentd:
 
     % sudo chmod g+r /var/log/messages
     % sudo chgrp td-agent /var/log/messages
+    % sudo mkdir -p /var/spool/td-agent/buffer/
+    % sudo chown -R td-agent:td-agent /var/spool/td-agent/
 
 Create `/etc/td-agent/td-agent.conf`:
 
@@ -604,6 +606,10 @@ Create `/etc/td-agent/td-agent.conf`:
       <server>
         host producer.example.com
       </server>
+
+      buffer_type file
+      buffer_path /var/spool/td-agent/buffer/secure-forward
+      flush_interval 1
     </match>
 
 Start Fluentd:
@@ -784,6 +790,8 @@ Configure Fluentd:
 
     % sudo chmod g+r /var/log/messages
     % sudo chgrp td-agent /var/log/messages
+    % sudo mkdir -p /var/spool/td-agent/buffer/
+    % sudo chown -R td-agent:td-agent /var/spool/td-agent/
 
 Create `/etc/td-agent/td-agent.conf`:
 
@@ -805,6 +813,10 @@ Create `/etc/td-agent/td-agent.conf`:
       <server>
         host select2.example.com
       </server>
+
+      buffer_type file
+      buffer_path /var/spool/td-agent/buffer/secure-forward
+      flush_interval 1
     </match>
 
 Start Fluentd:
@@ -839,6 +851,11 @@ Install plugins:
     % sudo /usr/sbin/td-agent-gem install fluent-plugin-grep
     % sudo /usr/sbin/td-agent-gem install fluent-plugin-secure-forward
 
+Configure Fluentd:
+
+    % sudo mkdir -p /var/spool/td-agent/buffer/
+    % sudo chown -R td-agent:td-agent /var/spool/td-agent/
+
 Create `/etc/td-agent/td-agent.conf`:
 
     <source>
@@ -861,6 +878,10 @@ Create `/etc/td-agent/td-agent.conf`:
       <server>
         host producer.example.com
       </server>
+
+      buffer_type file
+      buffer_path /var/spool/td-agent/buffer/secure-forward
+      flush_interval 1
     </match>
 
 Start Fluentd:

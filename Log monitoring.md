@@ -425,8 +425,8 @@ Inc.. Td-agent provides init script. So it is suitable for server use.
 
 Install plugins:
 
-    % sudo /opt/td-agent/usr/sbin/td-agent-gem install fluent-plugin-hatohol
-    % sudo /opt/td-agent/usr/sbin/td-agent-gem install fluent-plugin-grep
+    % sudo /usr/sbin/td-agent-gem install fluent-plugin-hatohol
+    % sudo /usr/sbin/td-agent-gem install fluent-plugin-grep
 
 Create a client certificate for Fluentd on
 `node1.example.com`. Don't forget to specify the correct host name:
@@ -573,8 +573,8 @@ Inc.. Td-agent provides init script. So it is suitable for server use.
 
 Install plugins:
 
-    % sudo /opt/td-agent/usr/sbin/td-agent-gem install fluent-plugin-grep
-    % sudo /opt/td-agent/usr/sbin/td-agent-gem install fluent-plugin-secure-forward
+    % sudo /usr/sbin/td-agent-gem install fluent-plugin-grep
+    % sudo /usr/sbin/td-agent-gem install fluent-plugin-secure-forward
 
 Configure Fluentd:
 
@@ -635,8 +635,8 @@ Inc.. Td-agent provides init script. So it is suitable for server use.
 
 Install plugins:
 
-    % sudo /opt/td-agent/usr/sbin/td-agent-gem install fluent-plugin-secure-forward
-    % sudo /opt/td-agent/usr/sbin/td-agent-gem install fluent-plugin-hatohol
+    % sudo /usr/sbin/td-agent-gem install fluent-plugin-secure-forward
+    % sudo /usr/sbin/td-agent-gem install fluent-plugin-hatohol
 
 Create a client certificate for Fluentd on
 `producer.example.com`. Don't forget to specify the correct host name:
@@ -778,7 +778,7 @@ Inc.. Td-agent provides init script. So it is suitable for server use.
 
 Install plugins:
 
-    % sudo /opt/td-agent/usr/sbin/td-agent-gem install fluent-plugin-secure-forward
+    % sudo /usr/sbin/td-agent-gem install fluent-plugin-secure-forward
 
 Configure Fluentd:
 
@@ -836,8 +836,8 @@ Inc.. Td-agent provides init script. So it is suitable for server use.
 
 Install plugins:
 
-    % sudo /opt/td-agent/usr/sbin/td-agent-gem install fluent-plugin-grep
-    % sudo /opt/td-agent/usr/sbin/td-agent-gem install fluent-plugin-secure-forward
+    % sudo /usr/sbin/td-agent-gem install fluent-plugin-grep
+    % sudo /usr/sbin/td-agent-gem install fluent-plugin-secure-forward
 
 Create `/etc/td-agent/td-agent.conf`:
 

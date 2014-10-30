@@ -32,6 +32,7 @@
 Although there are many libraries for JavaScript, probably only a few libraries match with requirements.
 
 * http://sixrevisions.com/javascript/20-fresh-javascript-data-visualization-libraries/
+* Flot: http://www.flotcharts.org/
 * jQuery Visualize: https://github.com/filamentgroup/jQuery-Visualize
 * NVD3: http://nvd3.org/
 * jqPlot: http://www.jqplot.com/

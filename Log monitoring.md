@@ -378,7 +378,7 @@ Copy `/var/lib/hatohol/CA/ca-cert.pem` and `client-cert.pem` to
 
 Register HAPI JSON entry with TLS configuration on Web UI.
 
-The following screenshot is the one of Hatohol 14.09. The latest Hatohol may provide more improved UI.
+The following screenshot is the one of Hatohol 14.12. The latest Hatohol may provide more improved UI.
 
 ![HAPI JSON configuration Web UI](https://raw.githubusercontent.com/wiki/project-hatohol/hatohol/hatohol-hapi-json-add-ui.png)
 

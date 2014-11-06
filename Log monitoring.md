@@ -251,7 +251,7 @@ Create a server certificate for RabbitMQ on
 `rabbitmq.example.com`. Don't forget to specify the correct host name:
 
     [rabbitmq.example.com]% cd /etc/rabbitmq
-    [rabbitmq.example.com]% sudo -H curl -O https://raw.githubusercontent.com/project-hatohol/hatohol/master/server/data/tls/hatohol-server-certificate-create
+    [rabbitmq.example.com]% sudo -H curl --fail -O https://raw.githubusercontent.com/project-hatohol/hatohol/master/server/tools/tls/hatohol-server-certificate-create
     [rabbitmq.example.com]% sudo -H chmod +x hatohol-server-certificate-create
     [rabbitmq.example.com]% sudo -H ./hatohol-server-certificate-create --host-name rabbitmq.example.com
     Generating RSA private key, 2048 bit long modulus
@@ -432,7 +432,7 @@ Create a client certificate for Fluentd on
 `node1.example.com`. Don't forget to specify the correct host name:
 
     [node1.example.com]% cd /etc/td-agent
-    [node1.example.com]% sudo -H curl -O https://raw.githubusercontent.com/project-hatohol/hatohol/master/server/data/tls/hatohol-client-certificate-create
+    [node1.example.com]% sudo -H curl --fail -O https://raw.githubusercontent.com/project-hatohol/hatohol/master/server/tools/tls/hatohol-client-certificate-create
     [node1.example.com]% sudo -H chmod +x hatohol-client-certificate-create
     [node1.example.com]% sudo -H ./hatohol-client-certificate-create --host-name node1.example.com
     Generating RSA private key, 2048 bit long modulus
@@ -648,7 +648,7 @@ Create a client certificate for Fluentd on
 `producer.example.com`. Don't forget to specify the correct host name:
 
     [node1.example.com]% cd /etc/td-agent
-    [node1.example.com]% sudo -H curl -O https://raw.githubusercontent.com/project-hatohol/hatohol/master/server/data/tls/hatohol-client-certificate-create
+    [node1.example.com]% sudo -H curl --fail -O https://raw.githubusercontent.com/project-hatohol/hatohol/master/server/tools/tls/hatohol-client-certificate-create
     [node1.example.com]% sudo -H chmod +x hatohol-client-certificate-create
     [node1.example.com]% sudo -H ./hatohol-client-certificate-create --host-name producer.example.com
     Generating RSA private key, 2048 bit long modulus

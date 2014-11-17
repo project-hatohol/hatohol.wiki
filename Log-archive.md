@@ -115,8 +115,8 @@ Inc.. Td-agent provides init script. So it is suitable for server use.
 
 Install the following Fluentd plugins:
 
-    % sudo /usr/sbin/td-agent-gem install fluent-plugin-forest
-    % sudo /usr/sbin/td-agent-gem install fluent-plugin-sort
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-forest
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-sort
 
 Configure Fluentd:
 
@@ -179,7 +179,7 @@ large flush interval delays log archive. Tune the parameter carefully.
 
 Install the following Fluentd plugins:
 
-    % sudo /usr/sbin/td-agent-gem install fluent-plugin-config-expander
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-config-expander
 
 Configure Fluentd:
 
@@ -221,7 +221,7 @@ Create `/etc/td-agent/td-agent.conf`:
 
 Install the following Fluentd plugins:
 
-    % sudo /usr/sbin/td-agent-gem install fluent-plugin-config-expander
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-config-expander
 
 Configure Fluentd:
 

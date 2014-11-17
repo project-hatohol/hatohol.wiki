@@ -115,8 +115,9 @@ Inc.. Td-agent provides init script. So it is suitable for server use.
 
 Install the following Fluentd plugins:
 
-    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-forest
     % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-sort
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-record-reformer
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-forest
 
 Configure Fluentd:
 
@@ -134,7 +135,7 @@ Create `/etc/td-agent/td-agent.conf`:
       cert_auto_generate yes
     </source>
 
-    <match message.**>
+    <match raw.**>
       type sort
       add_tag_prefix sorted.
       buffer_type file
@@ -142,9 +143,16 @@ Create `/etc/td-agent/td-agent.conf`:
       flush_interval 60
     </match>
 
-    <match sorted.message.**>
+    <match sorted.raw.**>
+      type record_reformer
+      enable_ruby false
+
+      tag ${tag_parts[3]}.${tag_suffix[4]}.${tag_parts[2]}
+    </match>
+
+    <match log.**>
       type forest
-      remove_prefix sorted.message
+      remove_prefix log
       escape_tag_separator /
       subtype file
       <template>
@@ -156,11 +164,17 @@ Create `/etc/td-agent/td-agent.conf`:
 
 A log archive node expects message tag is the following format:
 
-    message.${host_name}.${log_type}
+    raw.${type}.log.${host_name}
 
 For example:
 
-    message.node1.httpd
+    raw.httpd.log.node1
+
+Messages are stored to the following format path:
+
+    /var/log/archive/${host_name}/${type}
+
+Logs are compressed by gzip.
 
 Fluentd doesn't guarantee message order. It means that archived logs
 may be out of order. `fluent-plugin-sort` plugin reduces the case.
@@ -174,6 +188,10 @@ You can reduce out of order logs by increasing `flush_interval`
 parameter in `type sort` configuration. If its value is large, many
 messages will be sorted at once. It reduces out of order logs. But
 large flush interval delays log archive. Tune the parameter carefully.
+
+Start Fluentd:
+
+    % sudo service td-agent start
 
 ### Log routing node
 
@@ -195,17 +213,17 @@ Create `/etc/td-agent/td-agent.conf`:
       cert_auto_generate yes
     </source>
 
-    <match message.**>
+    <match raw.*.log.**>
       type forest
       subtype secure_forward
       <template>
         shared_key fluentd-secret
         self_hostname router1.example.com
       </template>
-      <case message.node1.**>
+      <case raw.*.log.node1>
         host router1.example.com
       </case>
-      <case message.node2.**>
+      <case raw.*.log.node2>
         host router1.example.com
       </case>
       <case **>
@@ -216,6 +234,19 @@ Create `/etc/td-agent/td-agent.conf`:
       buffer_path /var/spool/td-agent/buffer/secure-forward
       flush_interval 1
     </match>
+
+A log parsing node expects message tag is the following format:
+
+    raw.${type}.log.${host_name}
+
+For example:
+
+    raw.messages.log.node1
+    raw.apache2.log.node2
+
+Start Fluentd:
+
+    % sudo service td-agent start
 
 ### Monitoring target node
 
@@ -238,12 +269,12 @@ Create `/etc/td-agent/td-agent.conf`:
         type tail
         path /var/log/messages
         pos_file /var/log/td-agent/messages.pos
-        tag message.${hostname}.messages
+        tag raw.messages.log.${hostname}
         format none
       </config>
     </source>
 
-    <match message.**>
+    <match raw.*.log.**>
       type secure_forward
       shared_key fluentd-secret
       self_hostname node1.example.com
@@ -258,3 +289,50 @@ Create `/etc/td-agent/td-agent.conf`:
       buffer_path /var/spool/td-agent/buffer/secure-forward
       flush_interval 1
     </match>
+
+Monitoring target node configuration for log archive system can be
+shared with the configuration for [log search system](Log search).
+
+You can share configuration by using `copy` output plugin in `<match raw.*.log.**>` section:
+
+    <match raw.*.log.**>
+      type copy
+
+      <store>
+        type secure_forward
+        shared_key fluentd-secret
+        self_hostname node1.example.com
+
+        <server>
+          host parser1.example.com
+        </server>
+        <server>
+          host parser2.example.com
+        </server>
+
+        buffer_type file
+        buffer_path /var/spool/td-agent/buffer/secure-forward-parser
+        flush_interval 1
+      </store>
+
+      <store>
+        type secure_forward
+        shared_key fluentd-secret
+        self_hostname node1.example.com
+
+        <server>
+          host router1.example.com
+        </server>
+        <server>
+          host router2.example.com
+        </server>
+
+        buffer_type file
+        buffer_path /var/spool/td-agent/buffer/secure-forward-router
+        flush_interval 1
+      </store>
+    </match>
+
+Start Fluentd:
+
+    % sudo service td-agent start

@@ -425,8 +425,8 @@ Inc.. Td-agent provides init script. So it is suitable for server use.
 
 Install plugins:
 
-    % sudo /usr/sbin/td-agent-gem install fluent-plugin-hatohol
-    % sudo /usr/sbin/td-agent-gem install fluent-plugin-grep
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-hatohol
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-grep
 
 Create a client certificate for Fluentd on
 `node1.example.com`. Don't forget to specify the correct host name:
@@ -573,8 +573,8 @@ Inc.. Td-agent provides init script. So it is suitable for server use.
 
 Install plugins:
 
-    % sudo /usr/sbin/td-agent-gem install fluent-plugin-grep
-    % sudo /usr/sbin/td-agent-gem install fluent-plugin-secure-forward
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-grep
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-secure-forward
 
 Configure Fluentd:
 
@@ -641,8 +641,8 @@ Inc.. Td-agent provides init script. So it is suitable for server use.
 
 Install plugins:
 
-    % sudo /usr/sbin/td-agent-gem install fluent-plugin-secure-forward
-    % sudo /usr/sbin/td-agent-gem install fluent-plugin-hatohol
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-secure-forward
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-hatohol
 
 Create a client certificate for Fluentd on
 `producer.example.com`. Don't forget to specify the correct host name:
@@ -784,7 +784,7 @@ Inc.. Td-agent provides init script. So it is suitable for server use.
 
 Install plugins:
 
-    % sudo /usr/sbin/td-agent-gem install fluent-plugin-secure-forward
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-secure-forward
 
 Configure Fluentd:
 
@@ -848,8 +848,8 @@ Inc.. Td-agent provides init script. So it is suitable for server use.
 
 Install plugins:
 
-    % sudo /usr/sbin/td-agent-gem install fluent-plugin-grep
-    % sudo /usr/sbin/td-agent-gem install fluent-plugin-secure-forward
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-grep
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-secure-forward
 
 Configure Fluentd:
 

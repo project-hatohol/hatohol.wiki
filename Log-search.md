@@ -168,6 +168,16 @@ Create `/etc/td-agent/td-agent.conf`:
           name logs_index
         </index>
       </mapping>
+
+      <mapping>
+        name message
+        type Text
+        <index>
+          table Terms
+          name logs_message_index
+          flags WITH_POSITION
+        </index>
+      </mapping>
     </match>
 
 A log search node expects message tag is `log`.

@@ -233,11 +233,6 @@ Create `/etc/td-agent/td-agent.conf`:
         remove_prefix raw
         format syslog
       </case>
-
-      <case raw.apache2.log.**>
-        remove_prefix raw
-        format apache2
-      </case>
     </match>
 
     <match *.log.*.**>

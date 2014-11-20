@@ -221,17 +221,17 @@ Create `/etc/td-agent/td-agent.conf`:
       </template>
 
       <case raw.messages.log.**>
-        remove_prefix raw.messages
+        remove_prefix raw
         format syslog
       </case>
 
       <case raw.apache2.log.**>
-        remove_prefix raw.apache2
+        remove_prefix raw
         format apache2
       </case>
     </match>
 
-    <match *.log.**>
+    <match *.log.*.**>
       type record_reformer
       enable_ruby false
 

@@ -116,6 +116,19 @@ Inc.. Td-agent provides init script. So it is suitable for server use.
 
 ### Log search node
 
+Install Groonga:
+
+    % sudo rpm -ivh http://packages.groonga.org/centos/groonga-release-1.1.0-1.noarch.rpm
+    % sudo yum makecache
+    % sudo yum install -y groonga-httpd
+    % cd /tmp
+    % wget http://packages.groonga.org/source/groonga-admin/groonga-admin-0.9.1.tar.gz
+    % tar xvf groonga-admin-0.9.1.tar.gz
+    % sudo cp -r groonga-admin-0.9.1/html /usr/share/groonga/html/groonga-admin
+    % sudo sed -i'' -e 's,/admin;,/groonga-admin;,' /etc/groonga/httpd/groonga-httpd.conf
+    % sudo chkconfig groonga-httpd on
+    % sudo service groonga-httpd start
+
 Install the following Fluentd plugins:
 
     % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-secure-forward
@@ -175,7 +188,6 @@ Create `/etc/td-agent/td-agent.conf`:
         <index>
           table Terms
           name logs_message_index
-          flags WITH_POSITION
         </index>
       </mapping>
     </match>
@@ -185,19 +197,6 @@ A log search node expects message tag is `log`.
 Start Fluentd:
 
     % sudo service td-agent start
-
-Install Groonga:
-
-    % sudo rpm -ivh http://packages.groonga.org/centos/groonga-release-1.1.0-1.noarch.rpm
-    % sudo yum makecache
-    % sudo yum install -y groonga-httpd
-    % cd /tmp
-    % wget http://packages.groonga.org/source/groonga-admin/groonga-admin-0.9.1.tar.gz
-    % tar xvf groonga-admin-0.9.1.tar.gz
-    % sudo cp -r groonga-admin-0.9.1/html /usr/share/groonga/html/groonga-admin
-    % sudo sed -i'' -e 's,/admin;,/groonga-admin;,' /etc/groonga/httpd/groonga-httpd.conf
-    % sudo chkconfig groonga-httpd on
-    % sudo service groonga-httpd start
 
 ### Log parsing node
 

@@ -252,10 +252,14 @@ Create `/etc/td-agent/td-agent.conf`:
       type secure_forward
       shared_key fluentd-secret
       self_hostname parser1.example.com
-      host search.example.com
 
       buffer_type file
       buffer_path /var/spool/td-agent/buffer/secure-forward
+      flush_interval 1
+
+      <server>
+        host search.example.com
+      </sever>
     </match>
 
 A log parsing node expects message tag is the following format:

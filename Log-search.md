@@ -302,16 +302,17 @@ Create `/etc/td-agent/td-agent.conf`:
       type secure_forward
       shared_key fluentd-secret
       self_hostname node1.example.com
+
+      buffer_type file
+      buffer_path /var/spool/td-agent/buffer/secure-forward
+      flush_interval 1
+
       <server>
         host parser1.example.com
       </server>
       <server>
         host parser2.example.com
       </server>
-
-      buffer_type file
-      buffer_path /var/spool/td-agent/buffer/secure-forward
-      flush_interval 1
     </match>
 
 Monitoring target node configuration for log search system can be

@@ -220,22 +220,28 @@ Create `/etc/td-agent/td-agent.conf`:
       type forest
       subtype secure_forward
 
-      buffer_type file
-      buffer_path /var/spool/td-agent/buffer/secure-forward
-      flush_interval 1
-
       <template>
         shared_key fluentd-secret
         self_hostname router1.example.com
+
+        buffer_type file
+        buffer_path /var/spool/td-agent/buffer/secure-forward
+        flush_interval 1
       </template>
       <case raw.*.log.node1.example.com>
-        host archiver1.example.com
+        <server>
+          host archiver1.example.com
+        </server>
       </case>
       <case raw.*.log.node2.example.com>
-        host archiver2.example.com
+        <server>
+          host archiver2.example.com
+        </server>
       </case>
       <case **>
-        host archiver2.example.com
+        <server>
+          host archiver2.example.com
+        </server>
       </case>
     </match>
 

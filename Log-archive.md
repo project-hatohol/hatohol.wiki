@@ -115,6 +115,7 @@ Inc.. Td-agent provides init script. So it is suitable for server use.
 
 Install the following Fluentd plugins:
 
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-secure-forward
     % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-sort
     % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-record-reformer
     % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-forest
@@ -150,7 +151,7 @@ Create `/etc/td-agent/td-agent.conf`:
       tag ${tag_parts[3]}.${tag_suffix[4]}.${tag_parts[2]}
     </match>
 
-    <match log.**>
+    <match raw.log.**>
       type forest
       remove_prefix log
       escape_tag_separator /
@@ -168,7 +169,8 @@ A log archive node expects message tag is the following format:
 
 For example:
 
-    raw.httpd.log.node1
+    raw.messages.log.node1
+    raw.apache2.log.node2
 
 Messages are stored to the following format path:
 
@@ -197,7 +199,8 @@ Start Fluentd:
 
 Install the following Fluentd plugins:
 
-    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-config-expander
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-secure-forward
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-forest
 
 Configure Fluentd:
 
@@ -216,6 +219,11 @@ Create `/etc/td-agent/td-agent.conf`:
     <match raw.*.log.**>
       type forest
       subtype secure_forward
+
+      buffer_type file
+      buffer_path /var/spool/td-agent/buffer/secure-forward
+      flush_interval 1
+
       <template>
         shared_key fluentd-secret
         self_hostname router1.example.com
@@ -229,10 +237,6 @@ Create `/etc/td-agent/td-agent.conf`:
       <case **>
         host router2.example.com
       </case>
-
-      buffer_type file
-      buffer_path /var/spool/td-agent/buffer/secure-forward
-      flush_interval 1
     </match>
 
 A log parsing node expects message tag is the following format:
@@ -250,8 +254,24 @@ Start Fluentd:
 
 ### Monitoring target node
 
+Confirm host name is valid:
+
+    % hostname
+    node1.example.com
+
+If host name isn't valid, you can set host name by the following:
+
+    % sudo vi /etc/sysconfig/network
+    (Change HOSTNAME= line.)
+    % sudo service network restart
+    % hostname
+    node1.example.com
+    (Confirm your host name.)
+    % sudo service rsyslog restart
+
 Install the following Fluentd plugins:
 
+    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-secure-forward
     % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-config-expander
 
 Configure Fluentd:
@@ -275,25 +295,31 @@ Create `/etc/td-agent/td-agent.conf`:
     </source>
 
     <match raw.*.log.**>
-      type secure_forward
-      shared_key fluentd-secret
-      self_hostname node1.example.com
-      <server>
-        host router1.example.com
-      </server>
-      <server>
-        host router2.example.com
-      </server>
+      type copy
 
-      buffer_type file
-      buffer_path /var/spool/td-agent/buffer/secure-forward
-      flush_interval 1
+      <store>
+        type secure_forward
+        shared_key fluentd-secret
+        self_hostname node1.example.com
+
+        buffer_type file
+        buffer_path /var/spool/td-agent/buffer/secure-forward-router
+        flush_interval 1
+
+        <server>
+          host router1.example.com
+        </server>
+        <server>
+          host router2.example.com
+        </server>
+      </store>
     </match>
 
 Monitoring target node configuration for log archive system can be
 shared with the configuration for [log search system](Log search).
 
-You can share configuration by using `copy` output plugin in `<match raw.*.log.**>` section:
+You can share configuration by adding more `<store>` sub section into
+`<match raw.*.log.**>` section:
 
     <match raw.*.log.**>
       type copy
@@ -303,33 +329,20 @@ You can share configuration by using `copy` output plugin in `<match raw.*.log.*
         shared_key fluentd-secret
         self_hostname node1.example.com
 
+        buffer_type file
+        buffer_path /var/spool/td-agent/buffer/secure-forward-parser
+        flush_interval 1
+
         <server>
           host parser1.example.com
         </server>
         <server>
           host parser2.example.com
         </server>
-
-        buffer_type file
-        buffer_path /var/spool/td-agent/buffer/secure-forward-parser
-        flush_interval 1
       </store>
 
       <store>
-        type secure_forward
-        shared_key fluentd-secret
-        self_hostname node1.example.com
-
-        <server>
-          host router1.example.com
-        </server>
-        <server>
-          host router2.example.com
-        </server>
-
-        buffer_type file
-        buffer_path /var/spool/td-agent/buffer/secure-forward-router
-        flush_interval 1
+        # ...
       </store>
     </match>
 

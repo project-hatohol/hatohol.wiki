@@ -153,7 +153,7 @@ Create `/etc/td-agent/td-agent.conf`:
 
     <match archive.raw.log.**>
       type forest
-      remove_prefix archive.log
+      remove_prefix archive.raw.log
       escape_tag_separator /
       subtype file
       <template>

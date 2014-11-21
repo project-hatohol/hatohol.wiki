@@ -200,21 +200,6 @@ Start Fluentd:
 
 ### Log parsing node
 
-Confirm host name is valid:
-
-    % hostname
-    node1.example.com
-
-If host name isn't valid, you can set host name by the following:
-
-    % sudo vi /etc/sysconfig/network
-    (Change HOSTNAME= line.)
-    % sudo service network restart
-    % hostname
-    node1.example.com
-    (Confirm your host name.)
-    % sudo service rsyslog restart
-
 Install the following Fluentd plugins:
 
     % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-secure-forward
@@ -291,6 +276,21 @@ Start Fluentd:
     % sudo service td-agent start
 
 ### Monitoring target node
+
+Confirm host name is valid:
+
+    % hostname
+    node1.example.com
+
+If host name isn't valid, you can set host name by the following:
+
+    % sudo vi /etc/sysconfig/network
+    (Change HOSTNAME= line.)
+    % sudo service network restart
+    % hostname
+    node1.example.com
+    (Confirm your host name.)
+    % sudo service rsyslog restart
 
 Install the following Fluentd plugins:
 

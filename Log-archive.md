@@ -271,11 +271,10 @@ If host name isn't valid, you can set host name by the following:
 
     % sudo vi /etc/sysconfig/network
     (Change HOSTNAME= line.)
-    % sudo service network restart
+    % sudo /sbin/shutdown -r now
     % hostname
     node1.example.com
     (Confirm your host name.)
-    % sudo service rsyslog restart
 
 Install the following Fluentd plugins:
 

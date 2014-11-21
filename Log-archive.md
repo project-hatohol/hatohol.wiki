@@ -148,7 +148,7 @@ Create `/etc/td-agent/td-agent.conf`:
       type record_reformer
       enable_ruby false
 
-      tag ${tag_parts[3]}.${tag_suffix[4]}.${tag_parts[2]}
+      tag ${tag_parts[1]}.${tag_parts[3]}.${tag_suffix[4]}.${tag_parts[2]}
     </match>
 
     <match raw.log.**>

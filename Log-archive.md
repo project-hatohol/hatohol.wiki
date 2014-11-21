@@ -227,7 +227,7 @@ Create `/etc/td-agent/td-agent.conf`:
         self_hostname router1.example.com
 
         buffer_type file
-        buffer_path /var/spool/td-agent/buffer/secure-forward
+        buffer_path /var/spool/td-agent/buffer/secure-forward-${escaped_tag}
         flush_interval 1
       </template>
       <case raw.*.log.node1.example.com>

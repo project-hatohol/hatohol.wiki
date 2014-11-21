@@ -148,12 +148,12 @@ Create `/etc/td-agent/td-agent.conf`:
       type record_reformer
       enable_ruby false
 
-      tag ${tag_parts[1]}.${tag_parts[3]}.${tag_suffix[4]}.${tag_parts[2]}
+      tag archive.${tag_parts[1]}.${tag_parts[3]}.${tag_suffix[4]}.${tag_parts[2]}
     </match>
 
-    <match raw.log.**>
+    <match archive.raw.log.**>
       type forest
-      remove_prefix log
+      remove_prefix archive.log
       escape_tag_separator /
       subtype file
       <template>

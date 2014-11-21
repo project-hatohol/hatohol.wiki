@@ -160,6 +160,8 @@ Create `/etc/td-agent/td-agent.conf`:
         path /var/log/archive/${escaped_tag}
         compress gz
         format single_value
+        append true
+        flush_interval 60
       </template>
     </match>
 

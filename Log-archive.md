@@ -355,4 +355,4 @@ You can share configuration by adding more `<store>` sub section into
 
 Start Fluentd:
 
-    % sudo service td-agent start
+    % sudo service td-agent restart

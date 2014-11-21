@@ -200,6 +200,21 @@ Start Fluentd:
 
 ### Log parsing node
 
+Confirm host name is valid:
+
+    % hostname
+    node1.example.com
+
+If host name isn't valid, you can set host name by the following:
+
+    % sudo vi /etc/sysconfig/network
+    (Change HOSTNAME= line.)
+    % sudo service network restart
+    % hostname
+    node1.example.com
+    (Confirm your host name.)
+    % sudo service rsyslog restart
+
 Install the following Fluentd plugins:
 
     % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-secure-forward
@@ -303,28 +318,6 @@ Create `/etc/td-agent/td-agent.conf`:
     </source>
 
     <match raw.*.log.**>
-      type secure_forward
-      shared_key fluentd-secret
-      self_hostname node1.example.com
-
-      buffer_type file
-      buffer_path /var/spool/td-agent/buffer/secure-forward
-      flush_interval 1
-
-      <server>
-        host parser1.example.com
-      </server>
-      <server>
-        host parser2.example.com
-      </server>
-    </match>
-
-Monitoring target node configuration for log search system can be
-shared with the configuration for [log archive system](Log archive).
-
-You can share configuration by using `copy` output plugin in `<match raw.*.log.**>` section:
-
-    <match raw.*.log.**>
       type copy
 
       <store>
@@ -333,7 +326,7 @@ You can share configuration by using `copy` output plugin in `<match raw.*.log.*
         self_hostname node1.example.com
 
         buffer_type file
-        buffer_path /var/spool/td-agent/buffer/secure-forward-parser
+        buffer_path /var/spool/td-agent/buffer/secure-forward
         flush_interval 1
 
         <server>
@@ -342,6 +335,20 @@ You can share configuration by using `copy` output plugin in `<match raw.*.log.*
         <server>
           host parser2.example.com
         </server>
+      </store>
+    </match>
+
+Monitoring target node configuration for log search system can be
+shared with the configuration for [log archive system](Log archive).
+
+You can share configuration by adding more `<store>` sub section into
+`<match raw.*.log.**>` section:
+
+    <match raw.*.log.**>
+      type copy
+
+      <store>
+        # ...
       </store>
 
       <store>

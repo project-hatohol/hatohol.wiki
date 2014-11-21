@@ -326,7 +326,7 @@ Create `/etc/td-agent/td-agent.conf`:
         self_hostname node1.example.com
 
         buffer_type file
-        buffer_path /var/spool/td-agent/buffer/secure-forward
+        buffer_path /var/spool/td-agent/buffer/secure-forward-parser
         flush_interval 1
 
         <server>

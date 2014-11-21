@@ -228,14 +228,14 @@ Create `/etc/td-agent/td-agent.conf`:
         shared_key fluentd-secret
         self_hostname router1.example.com
       </template>
-      <case raw.*.log.node1>
-        host router1.example.com
+      <case raw.*.log.node1.example.com>
+        host archiver1.example.com
       </case>
-      <case raw.*.log.node2>
-        host router1.example.com
+      <case raw.*.log.node2.example.com>
+        host archiver2.example.com
       </case>
       <case **>
-        host router2.example.com
+        host archiver2.example.com
       </case>
     </match>
 

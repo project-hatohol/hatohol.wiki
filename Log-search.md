@@ -259,7 +259,7 @@ Create `/etc/td-agent/td-agent.conf`:
 
       <server>
         host search.example.com
-      </sever>
+      </server>
     </match>
 
 A log parsing node expects message tag is the following format:

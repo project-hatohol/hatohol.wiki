@@ -168,10 +168,26 @@ Create `/etc/td-agent/td-agent.conf`:
       </table>
 
       <table>
+        name Hosts
+        flags TABLE_PAT_KEY
+        key_type ShortText
+        # normalizer NormalizerAuto
+      </table>
+
+      <table>
         name Timestamps
         flags TABLE_PAT_KEY
         key_type Time
       </table>
+
+      <mapping>
+        name host
+        type Hosts
+        <index>
+          table Hosts
+          name logs_index
+        </index>
+      </mapping>
 
       <mapping>
         name timestamp

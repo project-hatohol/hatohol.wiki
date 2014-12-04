@@ -389,3 +389,39 @@ Start Fluentd:
 
     % sudo service td-agent start
 
+## How to integrate with Hatohol
+
+You need to register log search system to Hatohol to integrate log
+search system with Hatohol. You can log search on Hatohol Web UI after
+you register log search system to Hatohol.
+
+### How to register log search system to Hatohol
+
+Choose "Log search systems" configuration view from navigation bar:
+
+![Link to "Log search systems" configuration view](https://raw.githubusercontent.com/wiki/project-hatohol/hatohol/log-search-systems-configuration-menu.png)
+
+Choose "ADD" button in "Log search systems" configuration view:
+
+![Button to add a log search system](https://raw.githubusercontent.com/wiki/project-hatohol/hatohol/log-search-systems-add-button.png)
+
+Then you can get a form to register a log search system. You need fill
+the form with the following configurations:
+
+  * Type: `Groonga` (Default)
+  * Base URL: `http://search.example.com:10041/#/tables/Logs/search`
+
+![Fill log search system information to form](https://raw.githubusercontent.com/wiki/project-hatohol/hatohol/log-search-systems-add-form.png)
+
+You can register new log search system to Hatohol by pushing "ADD button.
+
+### How to register log search system to Hatohol
+
+You can search logs by free word after you register a log search
+system. You can find log search form at dashboard view:
+
+![Log search form at dashboard view](https://raw.githubusercontent.com/wiki/project-hatohol/hatohol/log-search-form.png)
+
+You're moved to log search system by submitting the log search form.
+
+TODO: Add screen shot for log search system.

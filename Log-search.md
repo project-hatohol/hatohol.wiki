@@ -58,6 +58,8 @@ This node configuration supposes following conditions:
     - Groonga is running in this node.
     - Hatohol client accesses in this node to search logs.
 
+TODO: 各ノードの説明を見直す。
+
 Here is the log search system:
 
 ```text
@@ -411,6 +413,19 @@ You can share configuration by adding more `<store>` sub section into
 Start Fluentd:
 
     % sudo service td-agent start
+
+TODO: td-agent2を用いた場合にログが収集できているか確認する。
+TODO(optional): [V1 Format | Fluentd](http://docs.fluentd.org/articles/config-file#v1-format) (--use-v1-configで有効にできる) を使うことにより、埋め込みのRuby のコードが許可される。
+そのため、自身のホスト名が取りやすくなり、設定のメンテナンスコストを減らせそうかどうか検討する：
+
+```
+    <source>
+      type secure_forward
+      shared_key fluentd-secret
+      self_hostname "#{Socket.gethostname}"
+      cert_auto_generate yes
+    </source>
+```
 
 ## How to integrate with Hatohol
 

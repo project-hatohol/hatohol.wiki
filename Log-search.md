@@ -157,11 +157,6 @@ Install the following Fluentd plugins:
     % sudo td-agent-gem install fluent-plugin-secure-forward
     % sudo td-agent-gem install fluent-plugin-groonga
 
-NOTE: Since td-agent v2, `td-agent-gem` utility command is added.
-
-See also: 
-[td-agent v1 vs. td-agent v2 | Fluentd](docs.fluentd.org/articles/td-agent-v1-vs-v2)
-
 Configure Fluentd:
 
     % sudo mkdir -p /var/spool/td-agent/buffer/

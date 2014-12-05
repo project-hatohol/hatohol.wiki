@@ -106,9 +106,9 @@ Install and run ntpd:
     % sudo chkconfig ntpd on
     % sudo service ntpd start
 
-Install Fluentd:
+[Install Fluentd](http://docs.fluentd.org/articles/install-by-rpm):
 
-    % curl -L http://toolbelt.treasuredata.com/sh/install-redhat.sh | sh
+    % curl -L http://toolbelt.treasuredata.com/sh/install-redhat-td-agent2.sh | sh
     % sudo chkconfig td-agent on
 
 Note: td-agent is a Fluentd distribution provided by Treasure Data,

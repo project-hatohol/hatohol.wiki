@@ -333,8 +333,8 @@ If host name isn't valid, you can set host name by the following:
 
 Install the following Fluentd plugins:
 
-    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-secure-forward
-    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-config-expander
+    % sudo td-agent-gem install fluent-plugin-secure-forward
+    % sudo td-agent-gem install fluent-plugin-config-expander
 
 Configure Fluentd:
 

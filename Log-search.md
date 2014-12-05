@@ -38,6 +38,26 @@ stores the logs to Groonga ran at the localhost.
 You can search logs from Groonga's administration HTML page. The page
 can be accessed from Hatohol's administration page.
 
+---
+
+This node configuration supposes following conditions:
+
+* Monitoring nodes are supposed Application/DB servers. 
+
+    - Fluentd only collects logs in these nodes.
+
+* Log parsing nodes are supposed log parsing servers. 
+
+    - Fluentd parses logs in these nodes.
+
+    - Log parsing is a lot of consuming machine resources. So, it is better to separate from Monitoring nodes.
+
+* Store Log node is supposed to store logs. 
+
+    - This node is also to be used Search node.
+    - Groonga is running in this node.
+    - Hatohol client accesses in this node to search logs.
+
 Here is the log search system:
 
 ```text

@@ -415,6 +415,7 @@ Start Fluentd:
     % sudo service td-agent start
 
 TODO: td-agent2を用いた場合にログが収集できているか確認する。
+
 TODO(optional): [V1 Format | Fluentd](http://docs.fluentd.org/articles/config-file#v1-format) (--use-v1-configで有効にできる) を使うことにより、埋め込みのRuby のコードが許可される。
 そのため、自身のホスト名が取りやすくなり、設定のメンテナンスコストを減らせそうかどうか検討する：
 

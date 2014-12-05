@@ -246,10 +246,10 @@ Start Fluentd:
 
 Install the following Fluentd plugins:
 
-    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-secure-forward
-    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-forest
-    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-parser
-    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-record-reformer
+    % sudo td-agent-gem install fluent-plugin-secure-forward
+    % sudo td-agent-gem install fluent-plugin-forest
+    % sudo td-agent-gem install fluent-plugin-parser
+    % sudo td-agent-gem install fluent-plugin-record-reformer
 
 Configure Fluentd:
 

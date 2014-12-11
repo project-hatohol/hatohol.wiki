@@ -451,4 +451,4 @@ system. You can find log search form at dashboard view:
 
 You're moved to log search system by submitting the log search form.
 
-TODO: Add screen shot for log search system.
+![Log search result with groonga admin](https://raw.githubusercontent.com/wiki/project-hatohol/hatohol/log-search-systems-search-result.png)

@@ -169,7 +169,7 @@ Create `/etc/td-agent/td-agent.conf`:
     <source>
       type secure_forward
       shared_key fluentd-secret
-      self_hostname search.example.com
+      self_hostname "#{Socket.gethostname}"
       cert_auto_generate yes
     </source>
 
@@ -258,7 +258,7 @@ Create `/etc/td-agent/td-agent.conf`:
     <source>
       type secure_forward
       shared_key fluentd-secret
-      self_hostname parser1.example.com
+      self_hostname "#{Socket.gethostname}"
       cert_auto_generate yes
     </source>
 
@@ -292,7 +292,7 @@ Create `/etc/td-agent/td-agent.conf`:
     <match log>
       type secure_forward
       shared_key fluentd-secret
-      self_hostname parser1.example.com
+      self_hostname "#{Socket.gethostname}"
 
       buffer_type file
       buffer_path /var/spool/td-agent/buffer/secure-forward
@@ -364,7 +364,7 @@ Create `/etc/td-agent/td-agent.conf`:
       <store>
         type secure_forward
         shared_key fluentd-secret
-        self_hostname node1.example.com
+        self_hostname "#{Socket.gethostname}"
 
         buffer_type file
         buffer_path /var/spool/td-agent/buffer/secure-forward-parser
@@ -395,7 +395,7 @@ You can share configuration by adding more `<store>` sub section into
       <store>
         type secure_forward
         shared_key fluentd-secret
-        self_hostname node1.example.com
+        self_hostname "#{Socket.gethostname}"
 
         buffer_type file
         buffer_path /var/spool/td-agent/buffer/secure-forward-router
@@ -415,20 +415,6 @@ Start Fluentd:
     % sudo service td-agent start
 
 TODO: td-agent2を用いた場合にログが収集できているか確認する。
-
-TODO(optional): [V1 Format | Fluentd](http://docs.fluentd.org/articles/config-file#v1-format) (--use-v1-configで有効にできる) を使うことにより、埋め込みのRuby のコードが許可される。
-そのため、自身のホスト名が取りやすくなり、設定のメンテナンスコストを減らせそうかどうか検討する：
-
-```
-    <source>
-      type secure_forward
-      shared_key fluentd-secret
-      self_hostname "#{Socket.gethostname}"
-      cert_auto_generate yes
-    </source>
-```
-
-(`td-agent` init script passes `--use-v1-config` into td-agent, V1 Format is default enabled now.)
 
 ## How to integrate with Hatohol
 

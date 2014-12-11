@@ -56,7 +56,7 @@ This node configuration supposes following conditions:
 
     - This node is also to be used Store Log node.
     - Groonga is running in this node.
-    - Hatohol client just create link to access this node to search logs.
+    - Hatohol client accesses this node to search logs via HTTP.
         + After users search logs, users are transferred into Groonga Admin WebUI page.
 
 

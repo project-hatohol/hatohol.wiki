@@ -52,11 +52,12 @@ This node configuration supposes following conditions:
 
     - Log parsing is a lot of consuming machine resources. So, it is better to separate from Monitoring nodes.
 
-* Store Log node is supposed to store logs. 
+* Search node is supposed to store logs. 
 
-    - This node is also to be used Search node.
+    - This node is also to be used Store Log node.
     - Groonga is running in this node.
-    - Hatohol client accesses in this node to search logs.
+    - Hatohol client just create link to access this node to search logs.
+        + After users search logs, users are transferred into Groonga Admin WebUI page.
 
 TODO: 各ノードの説明を見直す。
 

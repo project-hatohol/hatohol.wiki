@@ -428,6 +428,8 @@ TODO(optional): [V1 Format | Fluentd](http://docs.fluentd.org/articles/config-fi
     </source>
 ```
 
+(`td-agent` init script passes `--use-v1-config` into fluentd, V1 Format is default enabled now.)
+
 ## How to integrate with Hatohol
 
 You need to register log search system to Hatohol to integrate log

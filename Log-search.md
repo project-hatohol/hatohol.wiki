@@ -59,7 +59,6 @@ This node configuration supposes following conditions:
     - Hatohol client just create link to access this node to search logs.
         + After users search logs, users are transferred into Groonga Admin WebUI page.
 
-TODO: 各ノードの説明を見直す。
 
 Here is the log search system:
 
@@ -414,8 +413,6 @@ You can share configuration by adding more `<store>` sub section into
 Start Fluentd:
 
     % sudo service td-agent start
-
-TODO: td-agent2を用いた場合にログが収集できているか確認する。
 
 ## How to integrate with Hatohol
 

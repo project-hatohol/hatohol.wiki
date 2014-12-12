@@ -114,6 +114,20 @@ See also:
 Note: td-agent is a Fluentd distribution provided by Treasure Data,
 Inc.. Td-agent provides init script. So it is suitable for server use.
 
+Confirm host name is valid:
+
+    % hostname
+    node1.example.com
+
+If host name isn't valid, you can set host name by the following:
+
+    % sudo vi /etc/sysconfig/network
+    (Change HOSTNAME= line.)
+    % sudo /sbin/shutdown -r now
+    % hostname
+    node1.example.com
+    (Confirm your host name.)
+
 ### Log archive node
 
 Install the following Fluentd plugins:

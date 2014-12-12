@@ -326,7 +326,20 @@ For example:
     raw.messages.log.node1
     raw.apache2.log.node2
 
-Ensure starting Fluentd:
+All log parsing nodes must be able to resolve log search node
+name. Log search node name is `search.example.com` in this example.
+
+Confirm that a log parsing node can resolve log search node name:
+
+    % ping -c 1 search.example.com
+
+If you get the following error message, you must configure your DNS or
+edit your `/etc/hosts`.
+
+    ping: unknown host search.example.com
+
+Ensure starting Fluentd after a log parsing node can resolve log
+search node name:
 
     % sudo service td-agent restart
 
@@ -409,15 +422,31 @@ You can share configuration by adding more `<store>` sub section into
       </store>
     </match>
 
-Ensure starting Fluentd:
+All monitoring target nodes must be able to resolve names of all log
+parsing nodes (and all log routing nodes). All log parsing node names
+are `parser1.example.com` and `parser2.example.com` in this example.
+
+Confirm that a monitoring target node can resolve names of all log
+parsing nodes:
+
+    % ping -c 1 parser1.example.com
+    % ping -c 1 parser2.example.com
+
+If you get the following error message, you must configure your DNS or
+edit your `/etc/hosts`.
+
+    ping: unknown host parser1.example.com
+
+Ensure starting Fluentd after a monitoring target node can resolve
+names of all log parsing nodes (and all log routing nodes):
 
     % sudo service td-agent restart
 
 ## How to integrate with Hatohol
 
 You need to register log search system to Hatohol to integrate log
-search system with Hatohol. You can log search on Hatohol Web UI after
-you register log search system to Hatohol.
+search system with Hatohol. You can search logs on Hatohol Web UI
+after you register log search system to Hatohol.
 
 ### How to register log search system to Hatohol
 
@@ -448,4 +477,4 @@ system. You can find log search form at dashboard view:
 
 You're moved to log search system by submitting the log search form.
 
-![Log search result with groonga admin](https://raw.githubusercontent.com/wiki/project-hatohol/hatohol/log-search-systems-search-result.png)
+![Log search result](https://raw.githubusercontent.com/wiki/project-hatohol/hatohol/log-search-systems-search-result.png)

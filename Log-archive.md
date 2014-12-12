@@ -149,7 +149,7 @@ Create `/etc/td-agent/td-agent.conf`:
     <source>
       type secure_forward
       shared_key fluentd-secret
-      self_hostname archiver1.example.com
+      self_hostname "#{Socket.gethostname}"
       cert_auto_generate yes
     </source>
 
@@ -231,7 +231,7 @@ Create `/etc/td-agent/td-agent.conf`:
     <source>
       type secure_forward
       shared_key fluentd-secret
-      self_hostname router1.example.com
+      self_hostname "#{Socket.gethostname}"
       cert_auto_generate yes
     </source>
 
@@ -241,7 +241,7 @@ Create `/etc/td-agent/td-agent.conf`:
 
       <template>
         shared_key fluentd-secret
-        self_hostname router1.example.com
+        self_hostname "#{Socket.gethostname}"
 
         buffer_type file
         buffer_path /var/spool/td-agent/buffer/secure-forward-${escaped_tag}
@@ -324,7 +324,7 @@ Create `/etc/td-agent/td-agent.conf`:
       <store>
         type secure_forward
         shared_key fluentd-secret
-        self_hostname node1.example.com
+        self_hostname "#{Socket.gethostname}"
 
         buffer_type file
         buffer_path /var/spool/td-agent/buffer/secure-forward-router
@@ -351,7 +351,7 @@ You can share configuration by adding more `<store>` sub section into
       <store>
         type secure_forward
         shared_key fluentd-secret
-        self_hostname node1.example.com
+        self_hostname "#{Socket.gethostname}"
 
         buffer_type file
         buffer_path /var/spool/td-agent/buffer/secure-forward-parser

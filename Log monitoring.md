@@ -624,7 +624,7 @@ Create `/etc/td-agent/td-agent.conf`:
     <match hatohol.**>
       type secure_forward
       shared_key fluentd-secret
-      self_hostname node1.example.com
+      self_hostname "#{Socket.gethostname}"
       <server>
         host producer.example.com
       </server>
@@ -709,7 +709,7 @@ Create `/etc/td-agent/td-agent.conf`:
     <source>
       type secure_forward
       shared_key fluentd-secret
-      self_hostname producer.example.com
+      self_hostname "#{Socket.gethostname}"
       cert_auto_generate yes
     </source>
 
@@ -834,7 +834,7 @@ Create `/etc/td-agent/td-agent.conf`:
     <match syslog.**>
       type secure_forward
       shared_key fluentd-secret
-      self_hostname node1.example.com
+      self_hostname "#{Socket.gethostname}"
       <server>
         host select1.example.com
       </server>
@@ -892,7 +892,7 @@ Create `/etc/td-agent/td-agent.conf`:
     <source>
       type secure_forward
       shared_key fluentd-secret
-      self_hostname select1.example.com
+      self_hostname "#{Socket.gethostname}"
       cert_auto_generate yes
     </source>
 
@@ -905,7 +905,7 @@ Create `/etc/td-agent/td-agent.conf`:
     <match hatohol.**>
       type secure_forward
       shared_key fluentd-secret
-      self_hostname select1.example.com
+      self_hostname "#{Socket.gethostname}"
       <server>
         host producer.example.com
       </server>

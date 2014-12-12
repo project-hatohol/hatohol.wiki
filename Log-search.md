@@ -130,11 +130,11 @@ Install and run ntpd:
 
 Install Fluentd:
 
-See also:
-[Installing Fluentd Using rpm Package | Fluentd](http://docs.fluentd.org/articles/install-by-rpm)
-
     % curl -L http://toolbelt.treasuredata.com/sh/install-redhat-td-agent2.sh | sh
     % sudo chkconfig td-agent on
+
+See also:
+[Installing Fluentd Using rpm Package | Fluentd](http://docs.fluentd.org/articles/install-by-rpm)
 
 Note: td-agent is a Fluentd distribution provided by Treasure Data,
 Inc.. Td-agent provides init script. So it is suitable for server use.

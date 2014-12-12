@@ -105,8 +105,11 @@ Install and run ntpd:
 
 Install Fluentd:
 
-    % curl -L http://toolbelt.treasuredata.com/sh/install-redhat.sh | sh
+    % curl -L http://toolbelt.treasuredata.com/sh/install-redhat-td-agent2.sh | sh
     % sudo chkconfig td-agent on
+
+See also:
+[Installing Fluentd Using rpm Package | Fluentd](http://docs.fluentd.org/articles/install-by-rpm)
 
 Note: td-agent is a Fluentd distribution provided by Treasure Data,
 Inc.. Td-agent provides init script. So it is suitable for server use.
@@ -115,10 +118,10 @@ Inc.. Td-agent provides init script. So it is suitable for server use.
 
 Install the following Fluentd plugins:
 
-    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-secure-forward
-    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-sort
-    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-record-reformer
-    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-forest
+    % sudo td-agent-gem install fluent-plugin-secure-forward
+    % sudo td-agent-gem install fluent-plugin-sort
+    % sudo td-agent-gem install fluent-plugin-record-reformer
+    % sudo td-agent-gem install fluent-plugin-forest
 
 Configure Fluentd:
 
@@ -201,8 +204,8 @@ Start Fluentd:
 
 Install the following Fluentd plugins:
 
-    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-secure-forward
-    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-forest
+    % sudo td-agent-gem install fluent-plugin-secure-forward
+    % sudo td-agent-gem install fluent-plugin-forest
 
 Configure Fluentd:
 
@@ -278,8 +281,8 @@ If host name isn't valid, you can set host name by the following:
 
 Install the following Fluentd plugins:
 
-    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-secure-forward
-    % sudo /usr/lib64/fluent/ruby/bin/gem install fluent-plugin-config-expander
+    % sudo td-agent-gem install fluent-plugin-secure-forward
+    % sudo td-agent-gem install fluent-plugin-config-expander
 
 Configure Fluentd:
 

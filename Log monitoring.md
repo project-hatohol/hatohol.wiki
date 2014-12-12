@@ -165,6 +165,22 @@ They are architectures described in the previous section.
 
 In this section, we assume that all nodes use CentOS 6.
 
+### All nodes
+
+Confirm host name is valid:
+
+    % hostname
+    node1.example.com
+
+If host name isn't valid, you can set host name by the following:
+
+    % sudo vi /etc/sysconfig/network
+    (Change HOSTNAME= line.)
+    % sudo /sbin/shutdown -r now
+    % hostname
+    node1.example.com
+    (Confirm your host name.)
+
 ### Monitoring target nodes only architecture
 
 In monitoring target nodes only architecture, you need to set up the

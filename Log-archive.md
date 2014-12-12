@@ -273,25 +273,29 @@ For example:
     raw.messages.log.node1
     raw.apache2.log.node2
 
+All log routing nodes must be able to resolve names of all log archive
+nodes. Names of all log archive nodes are `archiver1.example.com` and
+`archiver2.example.com` in this example.
+
+Confirm that a log routing node can resolve names of all log archive
+nodes:
+
+    % ping -c 1 archiver1.example.com
+    % ping -c 1 archiver2.example.com
+
+If you get the following error message, you must configure your DNS or
+edit your `/etc/hosts`.
+
+    ping: unknown host archiver1.example.com
+
+Ensure starting Fluentd after a log routing node can resolve names of
+all log archive nodes:
+
 Ensure starting Fluentd:
 
     % sudo service td-agent restart
 
 ### Monitoring target node
-
-Confirm host name is valid:
-
-    % hostname
-    node1.example.com
-
-If host name isn't valid, you can set host name by the following:
-
-    % sudo vi /etc/sysconfig/network
-    (Change HOSTNAME= line.)
-    % sudo /sbin/shutdown -r now
-    % hostname
-    node1.example.com
-    (Confirm your host name.)
 
 Install the following Fluentd plugins:
 
@@ -370,6 +374,22 @@ You can share configuration by adding more `<store>` sub section into
       </store>
     </match>
 
-Ensure starting Fluentd:
+All monitoring target nodes must be able to resolve names of all log
+routing nodes (and all log parsing nodes). All log routing node names
+are `router1.example.com` and `router2.example.com` in this example.
+
+Confirm that a monitoring target node can resolve names of all log
+routing nodes:
+
+    % ping -c 1 router1.example.com
+    % ping -c 1 router2.example.com
+
+If you get the following error message, you must configure your DNS or
+edit your `/etc/hosts`.
+
+    ping: unknown host router1.example.com
+
+Ensure starting Fluentd after a monitoring target node can resolve
+names of all log routing nodes (and all log parsing nodes):
 
     % sudo service td-agent restart

@@ -634,7 +634,21 @@ Create `/etc/td-agent/td-agent.conf`:
       flush_interval 1
     </match>
 
-Ensure starting Fluentd:
+All monitoring target nodes must be able to resolve the producer node
+name. The producer node name is `producer.example.com` in this
+example.
+
+Confirm that a monitoring target node can resolve the producer node name:
+
+    % ping -c 1 producer.example.com
+
+If you get the following error message, you must configure your DNS or
+edit your `/etc/hosts`.
+
+    ping: unknown host producer.example.com
+
+Ensure starting Fluentd after a monitoring target node can resolve
+the producer node name:
 
     % sudo service td-agent restart
 
@@ -847,7 +861,23 @@ Create `/etc/td-agent/td-agent.conf`:
       flush_interval 1
     </match>
 
-Ensure starting Fluentd:
+All monitoring target nodes must be able to resolve names of all log
+select nodes. Names of all log select nodes are `select1.example.com`
+and `select2.example.com` in this example.
+
+Confirm that a monitoring target node can resolve names of all log
+select nodes:
+
+    % ping -c 1 select1.example.com
+    % ping -c 1 select2.example.com
+
+If you get the following error message, you must configure your DNS or
+edit your `/etc/hosts`.
+
+    ping: unknown host select1.example.com
+
+Ensure starting Fluentd after a monitoring target node can resolve
+names of all log select nodes:
 
     % sudo service td-agent restart
 
@@ -915,7 +945,21 @@ Create `/etc/td-agent/td-agent.conf`:
       flush_interval 1
     </match>
 
-Ensure starting Fluentd:
+All monitoring target nodes must be able to resolve the producer node
+name. The producer node name is `producer.example.com` in this
+example.
+
+Confirm that a monitoring target node can resolve the producer node name:
+
+    % ping -c 1 producer.example.com
+
+If you get the following error message, you must configure your DNS or
+edit your `/etc/hosts`.
+
+    ping: unknown host producer.example.com
+
+Ensure starting Fluentd after a monitoring target node can resolve
+the producer node name:
 
     % sudo service td-agent restart
 

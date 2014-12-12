@@ -249,9 +249,9 @@ Create `/etc/td-agent/td-agent.conf`:
 
 A log search node expects message tag is `log`.
 
-Start Fluentd:
+Ensure starting Fluentd:
 
-    % sudo service td-agent start
+    % sudo service td-agent restart
 
 ### Log parsing node
 
@@ -326,9 +326,9 @@ For example:
     raw.messages.log.node1
     raw.apache2.log.node2
 
-Start Fluentd:
+Ensure starting Fluentd:
 
-    % sudo service td-agent start
+    % sudo service td-agent restart
 
 ### Monitoring target node
 
@@ -409,9 +409,9 @@ You can share configuration by adding more `<store>` sub section into
       </store>
     </match>
 
-Start Fluentd:
+Ensure starting Fluentd:
 
-    % sudo service td-agent start
+    % sudo service td-agent restart
 
 ## How to integrate with Hatohol
 

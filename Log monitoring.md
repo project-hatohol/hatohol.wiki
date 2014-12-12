@@ -522,9 +522,9 @@ HAPI JSON outputs the following message at start:
 
     [INFO] <AMQPConsumer.cc:378> Queue: <gate.1>
 
-Start Fluentd:
+Ensure starting Fluentd:
 
-    % sudo service td-agent start
+    % sudo service td-agent restart
 
 Try the following command to confirm your system works well:
 
@@ -634,9 +634,9 @@ Create `/etc/td-agent/td-agent.conf`:
       flush_interval 1
     </match>
 
-Start Fluentd:
+Ensure starting Fluentd:
 
-    % sudo service td-agent start
+    % sudo service td-agent restart
 
 #### AMQP producer node
 
@@ -729,9 +729,9 @@ Create `/etc/td-agent/td-agent.conf`:
       queue_name gate.1
     </match>
 
-Start Fluentd:
+Ensure starting Fluentd:
 
-    % sudo service td-agent start
+    % sudo service td-agent restart
 
 Try the following command to confirm your system works well on
 `node1.example.com`:
@@ -847,9 +847,9 @@ Create `/etc/td-agent/td-agent.conf`:
       flush_interval 1
     </match>
 
-Start Fluentd:
+Ensure starting Fluentd:
 
-    % sudo service td-agent start
+    % sudo service td-agent restart
 
 #### Log select nodes
 
@@ -915,9 +915,9 @@ Create `/etc/td-agent/td-agent.conf`:
       flush_interval 1
     </match>
 
-Start Fluentd:
+Ensure starting Fluentd:
 
-    % sudo service td-agent start
+    % sudo service td-agent restart
 
 Try the following command to confirm your system works well on
 `node1.example.com`:

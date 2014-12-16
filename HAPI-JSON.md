@@ -1,9 +1,9 @@
-In [HAPI](HAPI), Hatohol communicates to plugins via AMQP broker. HAPI and plugins exchange messages via AMQP broker. HAPI supports the following two type messages:
+Hatohol server communicates to plugins via an AMQP broker. Hatohol server and plugins exchange messages via an AMQP broker. We call this mechanism and the protocol specification [HAPI](HAPI). the HAPI supports the following two type messages:
 
   - Hatohol original binary message. ("HAPI Hatohol")
   - JSON message. ("HAPI JSON")
 
-This document describes HAPI that uses JSON message. We call HAPI that uses JSON message "HAPI JSON". And we call HAPI that uses Hatohol original binary message "HAPI Hatohol".
+This document describes the latter type: JSON message. We call HAPI that uses JSON message "HAPI JSON". And we call HAPI that uses Hatohol original binary message "HAPI Hatohol".
 
 ## Overview
 
@@ -18,17 +18,17 @@ HAPI JSON is more connectable rather than HAPI Hatohol because the following rea
   - HAPI JSON uses JSON for message format
   - HAPI JSON uses AMQP 0-9-1
 
-Most programming languages supports JSON because JSON is a standard format. HAPI plugin developer can use his favorite programming language.
+Most programming languages supports JSON because JSON is a standard format. A HAPI plugin developer can use a his/her favorite programming language.
 
-AMQP is a standard protocol. So the protocol itself is connectable. There are some AMQP implementations such as [Apache Qpid](https://qpid.apache.org/) and [RabbitMQ](https://www.rabbitmq.com/). We can choose an AMQP implementation from some options.
+AMQP is a standardized protocol. So the protocol itself is connectable. There are some AMQP implementations such as [Apache Qpid](https://qpid.apache.org/) and [RabbitMQ](https://www.rabbitmq.com/). We can choose an AMQP implementation from some options.
 
-As of 2014, the latest AMQP version is 1.0. 1.0 is incompatible with old versions. And an old version, 0-9-1, is still used widely. Here is a small list of AMQP broker implementation and supported AMQP versions:
+As of 2014, the latest AMQP version is 1.0 that is incompatible with old versions. And an old version, 0-9-1, is still used widely. Here is a small list of AMQP broker implementation and supported AMQP versions:
 
   - [Apache Qpid Java Broker](https://qpid.apache.org/components/java-broker/): 1.0, 0-10, 0-9-1, 0-9 and 0-8
   - [Apache Qpid C++ Broker](https://qpid.apache.org/components/cpp-broker/): 1.0 and 0-10
   - [RabbitMQ](https://www.rabbitmq.com/specification.html): 0-9-1, 0-9 and 0-8
 
-As of 2014, RabbitMQ is mostly used open source AMQP broker. So most AMQP client libraries use 0-9-1. They can't use AMQP broker that use AMQP 1.0. Most AMQP client libraries will support AMQP 1.0 in the future. But they don't yet for now.
+As of 2014, RabbitMQ is a mostly used open source AMQP broker. So most AMQP client libraries use 0-9-1. They can't use AMQP broker that use AMQP 1.0. Most AMQP client libraries will support AMQP 1.0 in the future. But they don't yet for now.
 
 So AMQP 0-9-1 is more connectable rather than AMQP 1.0.
 

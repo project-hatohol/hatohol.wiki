@@ -1,4 +1,4 @@
-Hatohol server communicates to plugins via an AMQP broker. Hatohol server and plugins exchange messages via an AMQP broker. We call this mechanism and the protocol specification [HAPI](HAPI). 
+Hatohol server communicates to plugins by exchanging messages via an AMQP broker. We call the mechanism and the protocol specification [HAPI](HAPI). 
 HAPI supports the following two types of messages:
 
   - Hatohol original binary message. ("HAPI Hatohol")

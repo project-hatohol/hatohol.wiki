@@ -160,10 +160,12 @@ Install Groonga:
     % sudo rpm -ivh http://packages.groonga.org/centos/groonga-release-1.1.0-1.noarch.rpm
     % sudo yum makecache
     % sudo yum install -y groonga-httpd
-    % cd /tmp
-    % wget http://packages.groonga.org/source/groonga-admin/groonga-admin-0.9.1.tar.gz
-    % tar xvf groonga-admin-0.9.1.tar.gz
-    % sudo cp -r groonga-admin-0.9.1/html /usr/share/groonga/html/groonga-admin
+    % rm -rf /tmp/groonga-admin
+    % mkdir -p /tmp/groonga-admin
+    % cd /tmp/groonga-admin
+    % wget http://packages.groonga.org/source/groonga-admin/groonga-admin.tar.gz
+    % tar xvf groonga-admin.tar.gz
+    % sudo cp -r groonga-admin-*/html /usr/share/groonga/html/groonga-admin
     % sudo sed -i'' -e 's,/admin;,/groonga-admin;,' /etc/groonga/httpd/groonga-httpd.conf
     % sudo chkconfig groonga-httpd on
     % sudo service groonga-httpd start

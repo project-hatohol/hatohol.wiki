@@ -1,7 +1,7 @@
 ## Headlessテスト
 
 * 安定志向ならCapybara (+ Poltergeist) + RSpec/Unit::Test
-* Javascriptのみでは
+* JavaScriptのみでは
   - Casper.js http://casperjs.org 
     + Phantomjsのラッパー。Capybara風味のテストコードでフォーム入力をエミュレートできる。
   - 1.0も出ていてrunnerを差し替えられるKarma.js https://github.com/karma-runner/karma

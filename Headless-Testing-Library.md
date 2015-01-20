@@ -1,6 +1,6 @@
 ## Headlessテスト
 
-* 安定志向ならCapybara (+ Poltergeist) + RSpec/Unit::Test
+* 安定志向ならCapybara (+ Poltergeist) + RSpec/test-unit
 * JavaScriptのみでは
   - Casper.js http://casperjs.org 
     + Phantomjsのラッパー。Capybara風味のテストコードでフォーム入力をエミュレートできる。

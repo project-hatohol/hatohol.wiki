@@ -14,3 +14,8 @@
 * 出来ればPhantomjs, Sinon.js, Jasmine, Mocha…とを組み合わせて違和感のないテスティングフレームワークを採用したい。
 * 実は今入れているライブラリでも十分に書く事はできる？
 * 使用するならメンテナンスコストを小さくできるテストを書けるフレームワークであると良い。
+
+## その他
+
+* casper.jsには画面キャプチャの機能があるようだ。
+  * [Casperjs | capture()](http://docs.casperjs.org/en/latest/modules/casper.html?__hstc=260968850.3c6ad07a72c0abaf5d048fd07d8bc857.1421820833572.1421820833572.1421820833572.1&__hssc=260968850.1.1421820833573&__hsfp=1008523250#capture)

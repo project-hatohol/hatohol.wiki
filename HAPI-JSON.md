@@ -64,7 +64,8 @@ The following sub sections describes about these types.
     "timestamp": ${Event occurred time as UNIX time in float or ISO 8601 format string},
     "hostName": "${Host name where event is occurred as string}",
     "content": "${Event detail as string}",
-    "severity": "${Severity of the event (optional) (default: unknown)}"
+    "severity": "${Severity of the event (optional) (default: unknown)}",
+    "type": "${Type of the event (optional) (default: bad)}"
   }
 }
 ```
@@ -79,7 +80,8 @@ Here is an example that uses ISO 8601 format for `timestamp`:
     "timestamp": "2014-08-13T08:29:38Z",
     "hostName": "www.example.com",
     "content": "Web server is down!",
-    "severity": "error"
+    "severity": "error",
+    "type": "bad"
   }
 }
 ```
@@ -94,7 +96,8 @@ Here is an example that uses UNIX time for `timestamp`. The `timestamp` value is
     "timestamp": 1407918578.803869,
     "hostName": "www.example.com",
     "content": "Web server is down!",
-    "severity": "error"
+    "severity": "error",
+    "type": "bad"
   }
 }
 ```
@@ -107,3 +110,9 @@ Here is an example that uses UNIX time for `timestamp`. The `timestamp` value is
   * `error`
   * `critical`
   * `emergency`
+
+`type` must be one of the following:
+
+  * `good`
+  * `bad`
+  * `unknown`

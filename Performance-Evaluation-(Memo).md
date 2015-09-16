@@ -3,7 +3,7 @@ Data: 2015/09/16 20:00
 Setting:
 * Machine1:
   * OS: CentOS7
-  * Component:
+  * Components:
     * Hatohol server
       * events-statistics-system-wide-4 (3b5de1868da2e)
     * serverRabbitMQ

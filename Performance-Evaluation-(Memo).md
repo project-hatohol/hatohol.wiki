@@ -17,7 +17,7 @@ Data: 2015/09/16 20:00
   * Component: events_generator.py
 
 ## Result
-* Event generation rage
+* Event generation rate
   * approx. 310 events/sec.
 * Event record rate
   * approx. 35 events/sec.

@@ -25,6 +25,7 @@ Date: 2015/09/16 20:00
 ***
 Date: 2015/09/25 20:00
 
+## Concurrent event write
 
 I changed the number of test plugin processes (&lt;g> in the following command line) that generate dummy events concurrently. The write rate in Hatohol server increase as them up to approx. 32 processes.
 
@@ -45,3 +46,22 @@ Note that the used machines and configuration are basically the same as the abov
 
 * Hatohol: hatohol-server-15.07_dev1_20150916_105927-1.el7.centos.x86_64
 * test-chocolat: fcd52bf
+
+***
+Date: 2015/09/25
+
+## Chunk size dependency
+
+I changed the chunk size (the number of events in putEvent call) and measure the performance.
+It increased as the chunk size.
+
+Although I had thought that it had a great effect because the number of transaction reduces, the dependency is not greater than I expected from the following measured results.
+
+Condition: &lt;g>=16
+
+* c=1 Elapsed time: 37.858 [s], rate: 264.1 [events/s]　（sited from the above）
+* c=2 Elapsed time: 29.197 [s], rate: 342.5 [events/s]
+* c=3 Elapsed time: 26.621 [s], rate: 375.6 [events/s]
+* c=5 Elapsed time: 22.928 [s], rate: 436.2 [events/s]
+* c=10 Elapsed time: 22.092 [s], rate: 452.7 [events/s]
+* c=100 Elapsed time: 22.358 [s], rate: 447.3 [events/s]

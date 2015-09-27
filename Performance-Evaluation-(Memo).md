@@ -1,4 +1,4 @@
-Data: 2015/09/16 20:00
+Date: 2015/09/16 20:00
 
 ## Setting
 * Machine1
@@ -21,3 +21,27 @@ Data: 2015/09/16 20:00
   * approx. 310 events/sec.
 * Event record rate
   * approx. 35 events/sec.
+
+***
+Date: 2015/09/25 20:00
+
+
+I changed the number of test plugin processes (&lt;g> in the following command line) that generate dummy events concurrently. The write rate in Hatohol server increase as them up to approx. 32 processes.
+
+    $  PYTHONPATH=~/hatohol/server/tools ./events_generator.py 192.168.15.10 192.168.15.10 -n 10000 -g <g>
+
+* g=1: Elapsed time: 281.050 [s], rate: 35.6 [events/s]
+* g=2: Elapsed time: 256.141 [s], rate: 39.0 [events/s]
+* g=4: Elapsed time: 130.551 [s], rate: 76.6 [events/s]
+* g=8: Elapsed time: 66.859 [s], rate: 149.6 [events/s]
+* g=16: Elapsed time: 37.858 [s], rate: 264.1 [events/s]
+* g=32: Elapsed time: 22.657 [s], rate: 441.4 [events/s]
+* g=64: Elapsed time: 18.916 [s], rate: 528.6 [events/s]
+* g=128: Elapsed time: 26.421 [s], rate: 378.5 [events/s]
+
+I think the reason why the write rate increase is that CPU is efficiently utilized as the number of the threads of HatoholArmPluginGateHAPI2 instances increase because they often wait for I/O in the MariaDB (MySQL) library.
+
+Note that the used machines and configuration are basically the same as the above log of 2015/09/16, although the following components are updated.
+
+* Hatohol: hatohol-server-15.07_dev1_20150916_105927-1.el7.centos.x86_64
+* test-chocolat: fcd52bf

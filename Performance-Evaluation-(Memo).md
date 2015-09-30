@@ -69,6 +69,8 @@ Condition: &lt;g>=16
 ***
 Date: 2015/9/30 11:56
 
+## Easy benchmark with distributed virtual machines.
+
 Hatohol server, DB(MariaDB) server, RabbitMQ serverをすべてことなる仮想マシン上で実行させて、シンプルなベンチマーク(g=1, c=1)をすると約20events/s.
 <pre>
 $ PYTHONPATH=~/hatohol/server/tools ./events_generator.py 192.168.16.2 192.168.16.6 -n 1000

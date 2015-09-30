@@ -65,3 +65,34 @@ Condition: &lt;g>=16
 * c=5 Elapsed time: 22.928 [s], rate: 436.2 [events/s]
 * c=10 Elapsed time: 22.092 [s], rate: 452.7 [events/s]
 * c=100 Elapsed time: 22.358 [s], rate: 447.3 [events/s]
+
+***
+Date: 2015/9/30 11:56
+
+Hatohol server, DB(MariaDB) server, RabbitMQ serverをすべてことなる仮想マシン上で実行させて、シンプルなベンチマーク(g=1, c=1)をすると約20events/s.
+<pre>
+$ PYTHONPATH=~/hatohol/server/tools ./events_generator.py 192.168.16.2 192.168.16.6 -n 1000
+Delete existing monitoring server: events-generator:0 (ID: 3)
+Registered a monitoring server for event generation: events-generator:0 (ID: 4)
+Generator: events-generator:0, # of events: 1000
+Chunk size: 1
+Receiver: events-generator:0
+Got response of exchange profile
+309.935 events/sec.
+309.499 events/sec.
+310.673 events/sec.
+Completed: Generator: events-generator:0
+Joined one process: 19762
+Joined one process: 19763
+Elapsed time: 50.051 [s], rate: 20.0 [events/s]
+Saved parameters: parameters.yaml
+</pre>
+
+<pre>
+$ sudo nova-manage vm list | grep cho | awk '{ print $1 "\t" $2 }'
+chocolat-hatohol-server opy3
+chocolat-db     opy2
+chocolat-hatohol-web    opy1
+chocolat-rabbitmq       botcom1
+</pre>
+

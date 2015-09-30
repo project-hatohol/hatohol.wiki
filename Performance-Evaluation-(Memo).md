@@ -71,7 +71,7 @@ Date: 2015/9/30 11:56
 
 ## Easy benchmark with distributed virtual machines.
 
-Hatohol server, DB(MariaDB) server, RabbitMQ serverをすべてことなる仮想マシン上で実行させて、シンプルなベンチマーク(g=1, c=1)をすると約20events/s.
+When Hatohol server, DB(MariaDB) server, and RabbitMQ server run on different virtual machines, the simple benchmark result (g=1, c=1) was approx. 20events/s.
 <pre>
 $ PYTHONPATH=~/hatohol/server/tools ./events_generator.py 192.168.16.2 192.168.16.6 -n 1000
 Delete existing monitoring server: events-generator:0 (ID: 3)

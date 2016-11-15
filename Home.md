@@ -40,7 +40,7 @@
 
 - [Performance-Evaluation-(Memo)(ja)](Performance-Evaluation-(Memo))
 
-- [TCP-connections-around-Hatohol-Web-UI-and-Server(en)](TCP-connections-around-Hatohol-Web-UI-and-Server)
+- [TCP/IP通信で使用するポート類(ja)](TCP通信)
 
 
 ### Log
@@ -56,6 +56,8 @@
 
 ## obsolete
 - [HAPI-1-Programmer's-Guide(en)]([OBSOLETE]-HAPI-1-Programmer's-Guide)
+
+- [TCP-connections-around-Hatohol-Web-UI-and-Server(en)](TCP-connections-around-Hatohol-Web-UI-and-Server)
 
 ## schedule(obsolete)
 - [Rough-schedule-for-v14.03(en)](Rough-schedule-for-v14.03)
